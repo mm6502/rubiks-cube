@@ -588,8 +588,8 @@ describe('StatePersistence (String Format)', () => {
                 },
             };
 
-            // Mock File.text() method
-            mockFile.text = vi.fn().mockResolvedValue('test content');
+            // Mock File.text() method with a valid state string.
+            mockFile.text = vi.fn().mockResolvedValue(StatePersistence.stateToString(testState));
 
             let changeHandler: ((e: Event) => Promise<void>) | null = null;
 
@@ -612,6 +612,39 @@ describe('StatePersistence (String Format)', () => {
             await changeHandler!(mockEvent as any);
 
             expect(mockFile.text).toHaveBeenCalled();
+        });
+
+        it('should reject invalid file content with an error', async () => {
+            const mockFile = new File(['not a valid state'], 'bad.txt', { type: 'text/plain' });
+            mockFile.text = vi.fn().mockResolvedValue('not a valid state');
+            const mockEvent = {
+                target: {
+                    files: [mockFile],
+                },
+            };
+
+            let changeHandler: ((e: Event) => Promise<void>) | null = null;
+
+            const mockInput = {
+                type: '',
+                accept: '',
+                click: clickSpy,
+                get onchange() {
+                    return changeHandler!;
+                },
+                set onchange(handler: (e: Event) => Promise<void>) {
+                    changeHandler = handler;
+                },
+            } as any;
+            createElementSpy.mockReturnValue(mockInput);
+
+            StatePersistence.uploadState();
+
+            // Invalid content must reject (not resolve null) so the caller can
+            // distinguish it from a cancelled picker and show an error.
+            await expect(changeHandler!(mockEvent as any)).rejects.toThrow(
+                'Invalid state string format'
+            );
         });
     });
 });

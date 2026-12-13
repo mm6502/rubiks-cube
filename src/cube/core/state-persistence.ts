@@ -23,6 +23,7 @@ import { Map as IMap } from 'immutable';
 import { CubieManager } from '@/cube/core/cubie-manager';
 import {
     Color,
+    CubeSize,
     CubeState,
     Cubie,
     CubieId,
@@ -82,7 +83,7 @@ const LETTER_TO_FACE: Record<string, Face> = {
  * Size 3 keeps the legacy single key so existing saved 3×3 state loads
  * without migration; other sizes use a per-size key.
  */
-function storageKeyForSize(cubeSize: number): string {
+function storageKeyForSize(cubeSize: CubeSize): string {
     return cubeSize === 3 ? STORAGE_KEY : `${PER_SIZE_STORAGE_KEY_PREFIX}${cubeSize}`;
 }
 
@@ -154,7 +155,7 @@ export class StatePersistence {
      * @returns Parsed components (including optional move history) or null if invalid.
      */
     static parseStateString(str: string): {
-        cubeSize: number;
+        cubeSize: CubeSize;
         faceOrder: string;
         faceColors: string[];
         moveHistory?: MoveHistory;
@@ -177,7 +178,7 @@ export class StatePersistence {
 
             // Parse cube size.
             const cubeSize = parseInt(parts[0], 10);
-            if (!cubeSize || cubeSize < 2 || cubeSize > 10) {
+            if (!isSupportedSize(cubeSize)) {
                 logger.errorWithTrace('Invalid cube size');
                 return null;
             }
@@ -396,7 +397,7 @@ export class StatePersistence {
      * @param cubeSize The cube size whose slot to load (default 3).
      * @returns The state string, or null if none exists.
      */
-    static loadState(cubeSize: number = 3): string | null {
+    static loadState(cubeSize: CubeSize = 3): string | null {
         try {
             const stored = localStorage.getItem(storageKeyForSize(cubeSize));
             if (!stored) {
@@ -417,7 +418,7 @@ export class StatePersistence {
      * @param cubeSize The cube size whose slot to clear (default 3).
      * @returns True if clear was successful.
      */
-    static clearState(cubeSize: number = 3): boolean {
+    static clearState(cubeSize: CubeSize = 3): boolean {
         try {
             localStorage.removeItem(storageKeyForSize(cubeSize));
             logger.info('Saved cube state cleared');
@@ -433,7 +434,7 @@ export class StatePersistence {
      * @param cubeSize The cube size whose slot to check (default 3).
      * @returns True if a saved state exists.
      */
-    static hasSavedState(cubeSize: number = 3): boolean {
+    static hasSavedState(cubeSize: CubeSize = 3): boolean {
         return localStorage.getItem(storageKeyForSize(cubeSize)) !== null;
     }
 
@@ -442,7 +443,7 @@ export class StatePersistence {
      * @param cubeSize The cube size to remember.
      * @returns True if save was successful.
      */
-    static saveLastSize(cubeSize: number): boolean {
+    static saveLastSize(cubeSize: CubeSize): boolean {
         try {
             localStorage.setItem(LAST_SIZE_KEY, String(cubeSize));
             return true;
@@ -509,7 +510,10 @@ export class StatePersistence {
 
     /**
      * Upload and import cube state string from a file.
-     * @returns Promise that resolves to object with state and optional move history, or null.
+     * @returns Promise that resolves to the parsed state and optional move
+     * history, `null` when the user cancelled the file picker, or throws when
+     * the file content is invalid (including unsupported cube sizes outside
+     * SUPPORTED_SIZES).
      */
     static async uploadState(): Promise<{ state: CubeState; moveHistory?: MoveHistory } | null> {
         return new Promise(resolve => {
@@ -527,11 +531,12 @@ export class StatePersistence {
                 const text = await file.text();
                 const trimmed = text.trim();
 
-                // Validate the format.
+                // Validate the format. Throw instead of resolving null so the
+                // caller can distinguish "cancelled" (null) from "invalid file"
+                // (throw) and surface the failure to the user.
                 if (!this.validateStateString(trimmed)) {
                     logger.error('Invalid state string format');
-                    resolve(null);
-                    return;
+                    throw new Error('Invalid state string format');
                 }
 
                 // Parse the state string.

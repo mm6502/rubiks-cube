@@ -1,4 +1,4 @@
-import { SUPPORTED_SIZES } from '@/cube/types';
+import { CubeSize, SUPPORTED_SIZES } from '@/cube/types';
 import { ViewFactory, ViewVariant } from '@/view-manager/view-registry';
 
 import { BasicView } from './basic-view';
@@ -22,7 +22,7 @@ export const basicViewFactory: ViewFactory = {
         return { x: 20, y: 20, width: 300, height: 300 };
     },
 
-    getSupportedSizes(): number[] {
+    getSupportedSizes(): CubeSize[] {
         return [...SUPPORTED_SIZES];
     },
 

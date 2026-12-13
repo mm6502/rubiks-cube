@@ -1,3 +1,5 @@
+import { CubeSize } from '@/cube/types';
+
 import { buildStickerLookupMap } from './initialization';
 import { loadParameters, resolveParameters } from './svg-generator/generate';
 import { validateInvariants } from './svg-generator/validate';
@@ -16,7 +18,7 @@ import { loadedSizes, svgMarkupForSize } from './svg-loader';
  * These tests assert the map builds and covers every sticker at each size, which
  * is what makes the omission impossible to reintroduce unnoticed.
  */
-function buildMap(cubeSize: number) {
+function buildMap(cubeSize: CubeSize) {
     const markup = svgMarkupForSize(cubeSize);
     expect(markup).toBeDefined();
 

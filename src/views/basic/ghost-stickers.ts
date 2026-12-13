@@ -1,4 +1,4 @@
-import { Face, FaceEdge, ReadOnlyCubeModel, resolveCubeColor } from '@/cube/types';
+import { CubeSize, Face, FaceEdge, ReadOnlyCubeModel, resolveCubeColor } from '@/cube/types';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
 
 import ghostStyles from './ghost-stickers.module.css';
@@ -9,7 +9,7 @@ import ghostStyles from './ghost-stickers.module.css';
  * @param edgeDir The direction of the edge (TOP, BOTTOM, LEFT, RIGHT)
  * @param cubeSize The size of the cube (default 3 for backward compatibility)
  */
-function getEdgePositions(edgeDir: FaceEdge, cubeSize: number = 3): number[] {
+function getEdgePositions(edgeDir: FaceEdge, cubeSize: CubeSize = 3): number[] {
     const maxIdx = cubeSize - 1;
     switch (edgeDir) {
         case FaceEdge.TOP:

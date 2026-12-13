@@ -1,5 +1,13 @@
 ﻿import { Application } from '@/application';
-import { Axis, Face, Position3D, ReadOnlyCubeModel, StickerId } from '@/cube/types';
+import {
+    Axis,
+    CubeSize,
+    Face,
+    Position3D,
+    ReadOnlyCubeModel,
+    StickerId,
+    isSupportedSize,
+} from '@/cube/types';
 import { getPositionKey } from '@/cube/utils';
 import { logger } from '@/diagnostics/logger';
 import { EventName } from '@/types';
@@ -85,7 +93,7 @@ function computeAxisCoords(
 function svgToCubeMapping(
     svgFace: string,
     axisCoords: SVGAxisCoords,
-    cubeSize: number
+    cubeSize: CubeSize
 ): { cubePosition: Position3D; cubeFace: Face } | undefined {
     const far = cubeSize - 1;
     const x = axisCoords[Axis.X];
@@ -148,7 +156,7 @@ function svgToCubeMapping(
 /**
  * Return type for buildStickerLookupMap
  */
-export interface StickerLookupResult {
+interface StickerLookupResult {
     lookupMap: StickerLookupMap;
     axisCircles: AxisCircle[];
 }
@@ -167,9 +175,10 @@ export function buildStickerLookupMap(svgRoot: SVGSVGElement): StickerLookupResu
     if (!cubeSizeRaw) {
         throw new Error('SVG root is missing data-cube-size attribute');
     }
+    // Untrusted SVG attribute: guard at this boundary before trusting it as a CubeSize.
     const cubeSize = parseInt(cubeSizeRaw, 10);
-    if (!Number.isInteger(cubeSize) || cubeSize < 1) {
-        throw new Error(`Invalid data-cube-size="${cubeSizeRaw}": must be a positive integer`);
+    if (!isSupportedSize(cubeSize)) {
+        throw new Error(`Invalid data-cube-size="${cubeSizeRaw}": must be a supported cube size`);
     }
 
     // Parse axis circle positions from SVG

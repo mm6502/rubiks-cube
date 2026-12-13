@@ -21,6 +21,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 
 import { Resvg } from '@resvg/resvg-js';
 
+import type { CubeSize } from '@/cube/types';
 import { generate } from '@/views/circular/svg-generator/generate';
 import type { ParametersFile } from '@/views/circular/svg-generator/generate';
 import {
@@ -109,7 +110,7 @@ const APEX_RATIO = 0.87; // the reference's hand-rounded apex, relative to d
  */
 const CONTACT_TOLERANCE = 0.05;
 
-const PROPOSALS: Record<number, Proposal> = {
+const PROPOSALS: Record<CubeSize, Proposal> = {
     2: {
         d: 100,
         rMin: 75,
@@ -174,7 +175,7 @@ const PROPOSALS: Record<number, Proposal> = {
 
 const SIZES = Object.keys(PROPOSALS)
     .map(Number)
-    .sort((a, b) => a - b);
+    .sort((a, b) => a - b) as CubeSize[];
 
 const OUT_DIR = 'scripts/circular-layout/out';
 
@@ -430,7 +431,7 @@ function measure(_size: number, p: CircularSvgParameters, emitted: Emitted): Met
  * face's two ring axes, so cell (i, j) uses layers (i, j), (i+1, j), (i, j+1)
  * and (i+1, j+1).
  */
-function cellShape(size: number, p: CircularSvgParameters): { min: number; max: number } {
+function cellShape(size: CubeSize, p: CircularSvgParameters): { min: number; max: number } {
     let min = Infinity;
     let max = -Infinity;
 
@@ -481,7 +482,7 @@ function cellShape(size: number, p: CircularSvgParameters): { min: number; max: 
 // ---------------------------------------------------------------------------
 
 interface Rendered {
-    size: number;
+    size: CubeSize;
     svg: string;
     viewBox: string;
     metrics: Metrics;

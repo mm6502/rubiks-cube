@@ -16,7 +16,7 @@ export { generateSvgForSymbol, resolveMoveIcon } from './move-icon-generator';
 /**
  * Metadata for move icons including SVG content and label positioning
  */
-export interface MoveIconMetadata {
+interface MoveIconMetadata {
     svg: string;
     labelPosition?: LabelPosition;
 }

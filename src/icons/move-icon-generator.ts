@@ -5,7 +5,7 @@
  */
 import { getCubeInvariants } from '@/cube/core/cube-invariants';
 import { Axis } from '@/cube/types';
-import type { MoveDefinition } from '@/cube/types';
+import type { CubeSize, MoveDefinition } from '@/cube/types';
 
 import moveIconSprite from './move-icon-sprite.svg?raw';
 
@@ -67,7 +67,7 @@ export type LabelPosition =
     | 'center'
     | 'none';
 
-export interface MoveIconPreset {
+interface MoveIconPreset {
     readonly labelPosition: LabelPosition;
     readonly symbolId: string;
 }
@@ -216,7 +216,7 @@ const FACE_BASE_BY_AXIS_AND_SIDE: Readonly<
  */
 function familyBaseLetterFor(
     definition: MoveDefinition,
-    cubeSize: number
+    cubeSize: CubeSize
 ): MoveNotation | undefined {
     const last = cubeSize - 1;
     const onLastLayer = definition.layerIndices[0] === last;
@@ -285,7 +285,7 @@ const WIDE_SHAPED_NOTATION = /^(\d*)([UDLRFB])w(?:2'|['2])?$/i;
  * Result of resolving a history notation to an icon. `undefined` means no icon
  * could be determined and the caller keeps the text fallback (R7).
  */
-export type MoveIconResolution =
+type MoveIconResolution =
     | {
           /** The notation has an exact preset; its glyph is used unchanged. */
           readonly kind: 'exact';
@@ -313,7 +313,7 @@ export type MoveIconResolution =
  * notation still absent from the table falls back to its face glyph; (4)
  * anything else returns `undefined` (R7 text fallback).
  */
-export function resolveMoveIcon(move: string, cubeSize: number): MoveIconResolution | undefined {
+export function resolveMoveIcon(move: string, cubeSize: CubeSize): MoveIconResolution | undefined {
     // 1. Exact preset match always wins.
     if (isMoveNotation(move)) {
         const preset = MOVE_ICON_PRESETS[move];

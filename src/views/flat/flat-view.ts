@@ -1,5 +1,13 @@
 import { Application } from '@/application';
-import { CubeView, Face, FaceGrid, ReadOnlyCubeModel, Size2D, StickerId } from '@/cube/types';
+import {
+    CubeSize,
+    CubeView,
+    Face,
+    FaceGrid,
+    ReadOnlyCubeModel,
+    Size2D,
+    StickerId,
+} from '@/cube/types';
 import { LayoutMode } from '@/cube/types/view';
 import { CubeStateUtils, createFlatView } from '@/cube/utils/state-conversion';
 import { centerFacePosition } from '@/cube/utils/sticker-position';
@@ -12,7 +20,7 @@ import * as selection from './selection';
 import { GhostStrips } from './ghost-strips';
 import { FlatTouchHandler } from './touch-handler';
 
-export type FlatViewState = {
+type FlatViewState = {
     faceDirectMode: boolean;
     cubeWalk: boolean;
     ghostOpacityIndex: number;
@@ -208,7 +216,7 @@ export class FlatView implements CubeView {
      * Creates the DOM element for a single cube face and attaches hover/click
      * listeners for highlight and selection feedback.
      */
-    private createFaceElement(face: Face, faceGrid: FaceGrid, cubeSize: number): HTMLElement {
+    private createFaceElement(face: Face, faceGrid: FaceGrid, cubeSize: CubeSize): HTMLElement {
         const faceDiv = rendering.createFaceElement(face, faceGrid, this.state.styles, cubeSize);
 
         // Attach interaction listeners (rendering module produces DOM only).

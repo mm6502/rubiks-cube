@@ -19,7 +19,7 @@
 //
 // Reported by the user, and reachable at every supported size above 2×2.
 import { CubeController } from '@/cube-controller';
-import { Face, SUPPORTED_SIZES, StickerId } from '@/cube/types';
+import { CubeSize, Face, SUPPORTED_SIZES, StickerId } from '@/cube/types';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
 import { centerFacePosition } from '@/cube/utils/sticker-position';
 import { BasicView } from '@/views/basic/basic-view';
@@ -31,7 +31,7 @@ interface Fixture {
     dispose: () => void;
 }
 
-function createFixture(cubeSize: number): Fixture {
+function createFixture(cubeSize: CubeSize): Fixture {
     const container = document.createElement('div');
     Object.defineProperty(container, 'clientWidth', { value: 600 });
     Object.defineProperty(container, 'clientHeight', { value: 600 });

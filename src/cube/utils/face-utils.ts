@@ -1,4 +1,4 @@
-import { CubieType, DiscreteOrientation, Face, Position3D, Vector3 } from '@/cube/types';
+import { CubeSize, CubieType, DiscreteOrientation, Face, Position3D, Vector3 } from '@/cube/types';
 
 import { approximatelyEqual } from './math';
 
@@ -8,7 +8,7 @@ import { approximatelyEqual } from './math';
  * - `up`     — "visual up" direction when looking straight at the face
  * - `right`  — "visual right" direction when looking straight at the face
  */
-export type FaceBasis = { normal: Vector3; up: Vector3; right: Vector3 };
+type FaceBasis = { normal: Vector3; up: Vector3; right: Vector3 };
 
 /**
  * Lookup table of orthonormal basis vectors for each cube face.
@@ -62,7 +62,7 @@ export const FACE_BASIS: Record<Face, FaceBasis> = {
  * - U corners: F → R → B → L (clockwise from above)
  * - D corners: F → L → B → R (clockwise from below, which is counter-clockwise from above)
  */
-export function getCornerFacesInStandardOrder(position: Position3D, cubeSize: number): Face[] {
+export function getCornerFacesInStandardOrder(position: Position3D, cubeSize: CubeSize): Face[] {
     const max = cubeSize - 1;
 
     // Determine which faces this corner has
@@ -91,7 +91,7 @@ export function getCornerFacesInStandardOrder(position: Position3D, cubeSize: nu
  * @param position Cubie position
  * @returns Array of faces available at this position
  */
-function getAvailableFaces(position: Position3D, cubeSize: number): Face[] {
+function getAvailableFaces(position: Position3D, cubeSize: CubeSize): Face[] {
     const maxIndex = cubeSize - 1;
 
     // Count faces to determine cubie type
@@ -130,7 +130,7 @@ export function computeStickerFace(
     orientation: DiscreteOrientation,
     localIndex: number,
     cubieType: CubieType,
-    cubeSize: number
+    cubeSize: CubeSize
 ): Face {
     const availableFaces = getAvailableFaces(position, cubeSize);
 

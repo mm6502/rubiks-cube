@@ -1,4 +1,5 @@
 import type { Axis } from '@/cube/types/common';
+import type { CubeSize } from '@/cube/types/common';
 import type { Face } from '@/cube/types/common';
 import type { ReadOnlyCubeModel } from '@/cube/types/model';
 import type { StickerId } from '@/cube/types/sticker';
@@ -17,7 +18,7 @@ export type SliceBase = 'M' | 'E' | 'S';
 /**
  * A resolved slice move: which layer it turns, and the notation that names it.
  */
-export type SliceTarget = {
+type SliceTarget = {
     /** Zero-based layer index the slice turns. */
     layerIndex: number;
     /** Notation to execute (e.g. `"M"` at 3×3, `"3E"` on a 5×5). */
@@ -41,7 +42,7 @@ export type SliceTarget = {
 export function stickerLayerOnAxis(
     sticker: { readonly currentFace: Face; readonly facePosition: number },
     axis: Axis,
-    cubeSize: number
+    cubeSize: CubeSize
 ): number {
     const position = facePositionTo3D(sticker.facePosition, sticker.currentFace, cubeSize);
     return getAxisComponent(position, axis);
@@ -52,7 +53,7 @@ export function stickerLayerOnAxis(
  * Layers 0 and cubeSize − 1 are the outer faces, which face moves already
  * cover, so a slice never applies to them.
  */
-function isInteriorLayer(layerIndex: number, cubeSize: number): boolean {
+function isInteriorLayer(layerIndex: number, cubeSize: CubeSize): boolean {
     return layerIndex >= 1 && layerIndex <= cubeSize - 2;
 }
 
@@ -83,7 +84,7 @@ function isInteriorLayer(layerIndex: number, cubeSize: number): boolean {
 export function resolveSliceTarget(
     base: SliceBase,
     axis: Axis,
-    cubeSize: number,
+    cubeSize: CubeSize,
     options?: CommandGenerationOptions
 ): SliceTarget | undefined {
     // No interior layer exists, so the slices are meaningless.
@@ -108,7 +109,7 @@ export function resolveSliceTarget(
  * @returns The layer index, or undefined when nothing valid is selected.
  */
 export function selectedLayerOnAxis(
-    state: { cubeSize: number } & Parameters<typeof CubeStateUtils.getStickerById>[0],
+    state: { cubeSize: CubeSize } & Parameters<typeof CubeStateUtils.getStickerById>[0],
     stickerId: StickerId | undefined,
     axis: Axis
 ): number | undefined {

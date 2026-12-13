@@ -26,14 +26,14 @@ const WHEEL_SENSITIVITY = 0.001;
 /** Pixels of movement before a pointer-down is treated as a drag. */
 const DRAG_THRESHOLD = 4;
 
-export type ZoomPanPointerDelegate = {
+type ZoomPanPointerDelegate = {
     onPointerDown: (event: PointerEvent, target: EventTarget | null) => void;
     onPointerMove: (event: PointerEvent) => void;
     onPointerUp: (event: PointerEvent, target: EventTarget | null) => void;
     onPointerCancel: (event: PointerEvent) => void;
 };
 
-export type ZoomPanControllerOptions = {
+type ZoomPanControllerOptions = {
     /**
      * `legacy` preserves original behavior where left-drag pans.
      * `delegated-left-drag` is used by circular touch interactions where

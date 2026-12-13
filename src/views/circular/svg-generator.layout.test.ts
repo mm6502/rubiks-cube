@@ -1,3 +1,5 @@
+import { isSupportedSize } from '@/cube/types';
+
 import { generate, loadParameters, resolveParameters } from './svg-generator/generate';
 import {
     ALL_FACES,
@@ -24,7 +26,9 @@ function parseViewBox(viewBox: string) {
     return { x, y, width, height };
 }
 
-const sizeEntries = Object.entries(loadParameters().sizes).map(([size]) => Number(size));
+const sizeEntries = Object.entries(loadParameters().sizes)
+    .map(([size]) => Number(size))
+    .filter(isSupportedSize);
 
 describe('circular svg generator — layout sanity', () => {
     // The 2x2 asset is the one this work ships; the others guard generality.

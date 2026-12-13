@@ -2,6 +2,7 @@ import { Map as IMap } from 'immutable';
 
 import {
     Color,
+    CubeSize,
     Cubie,
     CubieId,
     CubieType,
@@ -30,12 +31,9 @@ import { calculateStickerPositionOnFace } from '@/cube/utils/sticker-position';
  * Manages the creation and management of cubies for the cube
  */
 export class CubieManager {
-    private cubeSize: number;
+    private cubeSize: CubeSize;
 
-    constructor(cubeSize: number) {
-        if (cubeSize < 2) {
-            throw new Error('Cube size must be at least 2');
-        }
+    constructor(cubeSize: CubeSize) {
         this.cubeSize = cubeSize;
     }
 
@@ -69,7 +67,7 @@ export class CubieManager {
      * @param cubeSize Size of the cube
      * @returns Map of virtual cubie ID to virtual Cubie object
      */
-    private createVirtualCenterCubies(cubeSize: number): Map<CubieId, Cubie> {
+    private createVirtualCenterCubies(cubeSize: CubeSize): Map<CubieId, Cubie> {
         const virtualCubies = new Map<CubieId, Cubie>();
         const centerCoord = (cubeSize - 1) / 2;
         const maxIndex = cubeSize - 1;

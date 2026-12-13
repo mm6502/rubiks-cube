@@ -1,4 +1,4 @@
-import { Face, StickerId, Vector3 } from '@/cube/types';
+import { CubeSize, Face, StickerId, Vector3 } from '@/cube/types';
 import { facePositionTo3D } from '@/cube/utils/sticker-position';
 
 /**
@@ -97,7 +97,7 @@ function normalizeZero(value: number): number {
 }
 
 /** The model-space centre of a cube, as a half-step coordinate. */
-function cubeCentre(cubeSize: number): Vector3 {
+function cubeCentre(cubeSize: CubeSize): Vector3 {
     const mid = (cubeSize - 1) / 2;
     return { x: mid, y: mid, z: mid };
 }
@@ -112,7 +112,7 @@ function cubeCentre(cubeSize: number): Vector3 {
  */
 export function visualCellOf(
     position: Vector3,
-    cubeSize: number,
+    cubeSize: CubeSize,
     orientation: ViewOrientation
 ): VisualCell {
     const centre = cubeCentre(cubeSize);
@@ -139,7 +139,7 @@ export function visualCellOf(
  */
 export function visualCellOfSticker(
     sticker: { readonly face: Face; readonly position: number },
-    cubeSize: number,
+    cubeSize: CubeSize,
     orientation: ViewOrientation
 ): VisualCell {
     return visualCellOf(
@@ -173,7 +173,7 @@ export function stickerAtVisualCell(
     cell: VisualCell,
     frontFace: Face,
     candidates: readonly PositionedSticker[],
-    cubeSize: number,
+    cubeSize: CubeSize,
     orientation: ViewOrientation
 ): PositionedSticker | undefined {
     for (const candidate of candidates) {

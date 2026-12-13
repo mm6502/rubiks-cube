@@ -1,5 +1,5 @@
 import { CubeInvariants, getCubeInvariants } from '@/cube/core/cube-invariants';
-import { CubieId, CubieType, Face, Position3D, StickerId } from '@/cube/types';
+import { CubeSize, CubieId, CubieType, Face, Position3D, StickerId } from '@/cube/types';
 import { isExtreme, toCentered } from '@/cube/utils/math';
 import { getPositionKey, isValidPosition } from '@/cube/utils/position-key';
 
@@ -12,7 +12,7 @@ export { getPositionKey, isValidPosition } from '@/cube/utils/position-key';
  * @param cubeSize Size of the cube (n).
  * @returns CubieType
  */
-export function getCubieType(position: Position3D, cubeSize: number): CubieType {
+export function getCubieType(position: Position3D, cubeSize: CubeSize): CubieType {
     return getCubieTypeFromPosition(position, cubeSize);
 }
 
@@ -22,7 +22,7 @@ export function getCubieType(position: Position3D, cubeSize: number): CubieType 
  * @param cubeSize Size of the cube.
  * @returns Array of all valid Position3D objects.
  */
-export function getAllPositions(cubeSize: number): Position3D[] {
+export function getAllPositions(cubeSize: CubeSize): Position3D[] {
     const invariants = getCubeInvariants(cubeSize);
     return invariants.allPositions;
 }
@@ -34,7 +34,7 @@ export function getAllPositions(cubeSize: number): Position3D[] {
  * @param cubeSize Size of the cube.
  * @returns Canonical index for fast lookup.
  */
-export function getCanonicalIndex(position: Position3D, cubeSize: number): number {
+export function getCanonicalIndex(position: Position3D, cubeSize: CubeSize): number {
     const invariants = getCubeInvariants(cubeSize);
     return getCanonicalIndexFromInvariants(invariants, position);
 }
@@ -46,7 +46,7 @@ export function getCanonicalIndex(position: Position3D, cubeSize: number): numbe
  * @param position integer cube coordinates on the surface.
  * @param cubeSize size of the cube (default: 3).
  */
-export function getCubieTypeFromPosition(position: Position3D, cubeSize = 3): CubieType {
+export function getCubieTypeFromPosition(position: Position3D, cubeSize: CubeSize = 3): CubieType {
     if (isValidPosition(position, cubeSize) !== true) {
         const max = cubeSize - 1;
         throw new Error(`Position must use cube-space coordinates within 0..${max}`);
@@ -82,7 +82,7 @@ export function getCubieTypeFromPosition(position: Position3D, cubeSize = 3): Cu
  * @returns Cubie ID in format "pos_XX_YY_ZZ".
  */
 // TODO: Move to Cubie.ts?
-export function getCubieId(position: Position3D, cubeSize: number = 3): CubieId {
+export function getCubieId(position: Position3D, cubeSize: CubeSize = 3): CubieId {
     return getPositionKey(position, cubeSize) as unknown as CubieId;
 }
 

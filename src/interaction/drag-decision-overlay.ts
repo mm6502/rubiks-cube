@@ -29,12 +29,7 @@
  */
 import { normalize2 } from '@/cube/utils/math';
 import type { Point2D } from '@/types/geometry';
-
-/** A face's screen-space orientation: which way is "up" and "right" on it. */
-export type FaceScreenBasis = {
-    upDir: Point2D;
-    rightDir: Point2D;
-};
+import type { FaceScreenBasis } from '@/views/circular/direction-mapping';
 
 /** Cross arm length for the Floating layout (px from the origin). */
 export const DRAG_CROSS_ARM_LENGTH_FLOATING = 34;

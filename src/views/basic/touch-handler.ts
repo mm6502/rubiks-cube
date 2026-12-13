@@ -1,5 +1,5 @@
 import { Application } from '@/application';
-import { Face } from '@/cube/types';
+import { CubeSize, Face } from '@/cube/types';
 import type { CubeState, ReadOnlyCubeModel, StickerId } from '@/cube/types';
 import { LayoutMode } from '@/cube/types/view';
 import { normalize2 } from '@/cube/utils/math';
@@ -42,13 +42,13 @@ type StickerHit = {
 const DRAG_THRESHOLD_PX = 4;
 const FAR_DRAG_THRESHOLD_PX = 60;
 
-export type BasicTouchHandlerOptions = {
+type BasicTouchHandlerOptions = {
     /** The outer container element (host for abs-positioned overlays). */
     host: HTMLElement;
     /** CSS module class map from basic-view.module.css. */
     styles: Record<string, string>;
     /** Current cube edge size. */
-    getCubeSize: () => number;
+    getCubeSize: () => CubeSize;
     /** Access to current view state (orientation vectors etc.). */
     getState: () => BasicViewInternalData;
     /** Called when a sticker tap changes selection. */
@@ -97,7 +97,7 @@ export type BasicTouchHandlerOptions = {
 export class BasicTouchHandler {
     private readonly host: HTMLElement;
     private readonly styles: Record<string, string>;
-    private readonly getCubeSize: () => number;
+    private readonly getCubeSize: () => CubeSize;
     private readonly getState: () => BasicViewInternalData;
     private readonly onStickerSelected: (stickerId?: string) => void;
     private readonly onViewRotated: (
@@ -1158,7 +1158,7 @@ export class BasicTouchHandler {
      */
     private getFaceScreenBasisFromDOM(
         face: Face,
-        cubeSize: number
+        cubeSize: CubeSize
     ): { upDir: Point2D; rightDir: Point2D } | undefined {
         const model = this.getModel?.();
         /* c8 ignore if — production always supplies a model; guarded for direct construction */

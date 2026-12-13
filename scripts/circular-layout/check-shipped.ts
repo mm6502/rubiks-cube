@@ -15,6 +15,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 
+import type { CubeSize } from '@/cube/types';
 import { availableSizes, buildSvg, loadParameters } from '@/views/circular/svg-generator/generate';
 
 interface Ell {
@@ -105,7 +106,7 @@ console.log(
  * assets stopped being committed, which read as "no problems" rather than "no
  * input".
  */
-function servableSizes(): { size: number; source: string; svg: string }[] {
+function servableSizes(): { size: CubeSize; source: string; svg: string }[] {
     return availableSizes(loadParameters()).map(size => {
         const path = `src/views/circular/view-${size}.svg`;
         const committed = existsSync(path);

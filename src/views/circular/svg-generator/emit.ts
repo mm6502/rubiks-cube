@@ -1,4 +1,4 @@
-import { Axis, Face } from '@/cube/types';
+import { Axis, CubeSize, Face } from '@/cube/types';
 
 import {
     ALL_FACES,
@@ -54,7 +54,7 @@ interface Point2D {
  * Using `max(rx, ry)` instead put the label up to `rx - ry` too far out — about
  * 7 units at 3x3 and 33 at 7x7 — which is the gap this corrects.
  */
-function faceLabelPosition(face: Face, cubeSize: number, params: CircularSvgParameters): Point2D {
+function faceLabelPosition(face: Face, cubeSize: CubeSize, params: CircularSvgParameters): Point2D {
     // The label sits just beyond its face's ellipse, along the direction from the
     // triangle centroid through the face's own sticker centroid.
     const ellipse = faceEllipseGeometry(face, cubeSize, params);
@@ -77,7 +77,7 @@ function faceLabelPosition(face: Face, cubeSize: number, params: CircularSvgPara
 }
 
 /** The `<desc>` prose, parameterised by size. */
-function describe(cubeSize: number): string {
+function describe(cubeSize: CubeSize): string {
     const layerIndices = Array.from({ length: cubeSize }, (_, i) => i).join(', ');
     return `Three interleaved sets of concentric circles representing X, Y, and Z axes.
     Each set has ${cubeSize} rings for layer indices ${layerIndices}. The three centers form an isosceles triangle,
@@ -157,7 +157,7 @@ function styles(): string {
  * silently and regardless of what the viewBox allows. Sizing it from the viewBox
  * keeps the drawn extent and the masked extent identical at every size.
  */
-function labelMask(cubeSize: number, params: FittedParameters): string {
+function labelMask(cubeSize: CubeSize, params: FittedParameters): string {
     const holes: string[] = [];
     for (const axis of [Axis.Z, Axis.X, Axis.Y]) {
         for (let layerIndex = 0; layerIndex < cubeSize; layerIndex++) {
@@ -179,7 +179,7 @@ ${holes.join('\n')}
 }
 
 /** The masked concentric ring groups, one group per axis. */
-function ringGroups(cubeSize: number, params: CircularSvgParameters): string {
+function ringGroups(cubeSize: CubeSize, params: CircularSvgParameters): string {
     const groups: string[] = [];
     // Emission order matches the reference: Z, X, Y.
     for (const axis of [Axis.Z, Axis.X, Axis.Y]) {
@@ -200,7 +200,7 @@ function ringGroups(cubeSize: number, params: CircularSvgParameters): string {
 }
 
 /** The axis notation labels with their masks, text, and tooltips. */
-function axisLabels(cubeSize: number, params: CircularSvgParameters): string {
+function axisLabels(cubeSize: CubeSize, params: CircularSvgParameters): string {
     const groups: string[] = [];
     for (const axis of [Axis.Z, Axis.Y, Axis.X]) {
         const labels: string[] = [];
@@ -223,7 +223,7 @@ function axisLabels(cubeSize: number, params: CircularSvgParameters): string {
 }
 
 /** The six face labels. All six are emitted at every size. */
-function faceLabels(cubeSize: number, params: CircularSvgParameters): string {
+function faceLabels(cubeSize: CubeSize, params: CircularSvgParameters): string {
     const groups = ALL_FACES.map(face => {
         const position = faceLabelPosition(face, cubeSize, params);
         return (
@@ -238,7 +238,7 @@ function faceLabels(cubeSize: number, params: CircularSvgParameters): string {
 }
 
 /** The six face ellipses. */
-function faceEllipses(cubeSize: number, params: CircularSvgParameters): string {
+function faceEllipses(cubeSize: CubeSize, params: CircularSvgParameters): string {
     const ellipses = ALL_FACES.map(face => {
         const geometry = faceEllipseGeometry(face, cubeSize, params);
         const transform =
@@ -259,7 +259,7 @@ function faceEllipses(cubeSize: number, params: CircularSvgParameters): string {
  * emitted for humans reading the asset, and comparisons against the reference
  * exclude it.
  */
-function axisCirclesTag(face: Face, facePosition: number, cubeSize: number): string {
+function axisCirclesTag(face: Face, facePosition: number, cubeSize: CubeSize): string {
     const [axisA, axisB] = FACE_RING_AXES[face];
     const layerA = ringLayerFor(face, facePosition, axisA, cubeSize);
     const layerB = ringLayerFor(face, facePosition, axisB, cubeSize);
@@ -267,7 +267,7 @@ function axisCirclesTag(face: Face, facePosition: number, cubeSize: number): str
 }
 
 /** The sticker groups, one wrapper per face. */
-function stickerGroups(cubeSize: number, params: CircularSvgParameters): string {
+function stickerGroups(cubeSize: CubeSize, params: CircularSvgParameters): string {
     const groups = ALL_FACES.map(face => {
         const stickers: string[] = [];
         for (let facePosition = 0; facePosition < cubeSize * cubeSize; facePosition++) {
@@ -282,8 +282,8 @@ function stickerGroups(cubeSize: number, params: CircularSvgParameters): string 
     return `  <!-- Intersection Stickers -->\n${groups.join('\n')}`;
 }
 
-export interface EmitOptions {
-    cubeSize: number;
+interface EmitOptions {
+    cubeSize: CubeSize;
     /**
      * Geometry plus the canvas it was fitted to. The caller measures the drawn
      * bounds first and passes the result, so the emitted `viewBox` and the

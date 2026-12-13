@@ -1,5 +1,5 @@
 // Per-cubie DOM rendering for the Basic view
-import { Face, resolveCubeColor } from '@/cube/types';
+import { CubeSize, Face, isSupportedSize, resolveCubeColor } from '@/cube/types';
 import type { Position3D, ReadonlyCubie, StickerId } from '@/cube/types';
 import { getPositionKey } from '@/cube/utils/coordinates';
 
@@ -21,7 +21,7 @@ import type { BasicViewInternalData } from './types';
 export function buildCubieElement(
     cubie: ReadonlyCubie,
     cubieSize: number,
-    cubeSize: number,
+    cubeSize: CubeSize,
     styles: Record<string, string>,
     onStickerSelected: (id: StickerId) => void
 ): HTMLElement {
@@ -175,7 +175,7 @@ export function stickerTransform(face: Face, halfSize: number): string {
 /**
  * Check if a cubie is a surface cubie (has at least one coordinate at 0 or max).
  */
-function isSurfaceCubie(position: Position3D, cubeSize: number): boolean {
+function isSurfaceCubie(position: Position3D, cubeSize: CubeSize): boolean {
     const max = cubeSize - 1;
     return (
         position.x === 0 ||
@@ -545,13 +545,14 @@ export function updateCubiePositions(
 /**
  * Get cube size from cube element style width.
  */
-function getCubeSizeFromElement(cubeElement: HTMLElement): number {
+function getCubeSizeFromElement(cubeElement: HTMLElement): CubeSize {
     // The cube element's width is set to the visual size; cubeSize is stored
     // as a data attribute or derived from cubieSize stored on the element.
     const cubieSize = (cubeElement as HTMLElement & { cubieSize?: number }).cubieSize;
     if (cubieSize && cubeElement.style.width) {
         const calculated = Math.round(parseFloat(cubeElement.style.width) / cubieSize);
-        return calculated;
+        // DOM-derived value: guard at this boundary before trusting it as a CubeSize.
+        if (isSupportedSize(calculated)) return calculated;
     }
     return 3; // default fallback
 }

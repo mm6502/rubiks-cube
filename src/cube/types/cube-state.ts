@@ -1,5 +1,6 @@
 import { Map as IMap } from 'immutable';
 
+import type { CubeSize } from '@/cube/types/common';
 import { Cubie } from '@/cube/types/cubie';
 import { CubieId, PositionKey } from '@/cube/types/ids';
 import { Sticker } from '@/cube/types/sticker';
@@ -28,7 +29,7 @@ export type FaceGrid = {
  * @param timestamp Timestamp of when this state was recorded
  **/
 export type CubeState = {
-    readonly cubeSize: number;
+    readonly cubeSize: CubeSize;
     readonly cubiesById: IMap<CubieId, Cubie>;
     readonly cubiesByPosition: IMap<PositionKey, Cubie>;
     readonly timestamp: number;

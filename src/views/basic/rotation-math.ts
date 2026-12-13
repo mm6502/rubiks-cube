@@ -28,7 +28,7 @@ import { Axis, type Vector3 } from '@/cube/types';
 import { negate3 } from '@/cube/utils/math';
 
 /** A rotation: a unit axis rounded to exact components, and a signed angle. */
-export type AxisAngle = {
+type AxisAngle = {
     /** Unit rotation axis, rounded to exact −1/0/1 components. */
     axis: Vector3;
     /** Rotation angle in degrees. */
@@ -295,7 +295,7 @@ export function rotateBasis(basis: Orientation, rotation: AxisAngle): Orientatio
  * notation convention needs the opposite spelling — which *one* of `E`/`E'` was
  * meant — so the sign has to survive as a sign rather than as an axis.
  */
-export type LayerTurn = {
+type LayerTurn = {
     /** The cube axis the layer turns about. */
     axis: Axis;
     /** Degrees, clockwise-positive about the positive axis: +90, −90, or 180. */

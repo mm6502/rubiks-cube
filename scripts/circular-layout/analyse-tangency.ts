@@ -21,7 +21,7 @@
  *   npx tsx scripts/circular-layout/analyse-tangency.ts
  *   npx tsx scripts/circular-layout/analyse-tangency.ts --json
  */
-import type { Face } from '@/cube/types';
+import type { CubeSize, Face } from '@/cube/types';
 import {
     ALL_FACES,
     faceEllipseGeometry,
@@ -125,7 +125,7 @@ interface Base {
     oF: number;
 }
 
-const B: Record<number, Base> = {
+const B: Partial<Record<CubeSize, Base>> = {
     3: { d: 100, rMin: 70, step: 15, aspect: 1.0177, margin: 1.4, oN: 0.05, oF: 0.05 },
     4: { d: 113.619, rMin: 79.533, step: 15, aspect: 1.05, margin: 2.0, oN: 0.2, oF: 0.2 },
     5: { d: 141.163, rMin: 98.814, step: 15, aspect: 1.0, margin: 1.6, oN: 0.05, oF: 0 },
@@ -134,7 +134,7 @@ const B: Record<number, Base> = {
 };
 
 function build(
-    _size: number,
+    _size: CubeSize,
     b: Base,
     margin: number,
     oN: number,
@@ -161,7 +161,7 @@ function build(
     };
 }
 
-function ellipsesFor(size: number, p: CircularSvgParameters) {
+function ellipsesFor(size: CubeSize, p: CircularSvgParameters) {
     return ALL_FACES.map(f => {
         const g = faceEllipseGeometry(f, size, p);
         return {
@@ -181,7 +181,7 @@ interface Report {
 }
 
 /** Minimum gap per class, plus the tightest pair overall. */
-function classify(size: number, p: CircularSvgParameters): Report {
+function classify(size: CubeSize, p: CircularSvgParameters): Report {
     const cells = ellipsesFor(size, p);
     let innerInner = Infinity;
     let outerOuter = Infinity;
@@ -214,7 +214,7 @@ function classify(size: number, p: CircularSvgParameters): Report {
  * would need, which is only exact where the ray is normal to the boundary and so
  * overestimates clearance on a flattened ellipse.
  */
-function worstHalo(size: number, p: CircularSvgParameters): number {
+function worstHalo(size: CubeSize, p: CircularSvgParameters): number {
     let worst = Infinity;
     for (const { face, e } of ellipsesFor(size, p)) {
         const th = (e.rotation * Math.PI) / 180;
@@ -247,8 +247,9 @@ if (!selfTest()) process.exit(1);
 
 console.log('\n=== Configuration B, as it stands ===\n');
 console.log('  N | inner-inner | outer-outer | inner-outer | binding');
-for (const size of [3, 4, 5, 6, 7]) {
+for (const size of [3, 4, 5, 6, 7] as const) {
     const b = B[size];
+    if (!b) continue;
     const r = classify(size, build(size, b, b.margin, b.oN, b.oF));
     console.log(
         `  ${size} | ${r.innerInner.toFixed(2).padStart(11)} | ${r.outerOuter.toFixed(2).padStart(11)} | ` +
@@ -262,7 +263,7 @@ console.log(
 );
 
 interface Choice {
-    size: number;
+    size: CubeSize;
     offset: number;
     margin: number;
     report: Report;
@@ -273,8 +274,9 @@ interface Choice {
 
 const choices: Choice[] = [];
 
-for (const size of [3, 4, 5, 6, 7]) {
+for (const size of [3, 4, 5, 6, 7] as const) {
     const b = B[size];
+    if (!b) continue;
     const candidates: Choice[] = [];
 
     for (let oi = 0; oi <= 40; oi++) {

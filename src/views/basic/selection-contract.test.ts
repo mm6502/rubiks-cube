@@ -7,7 +7,7 @@
 // the invariant the plan states — "a view either has a selection it can show, or
 // reports that it does not" — holds in both directions.
 import { CubeController } from '@/cube-controller';
-import { SUPPORTED_SIZES, StickerId } from '@/cube/types';
+import { CubeSize, SUPPORTED_SIZES, StickerId } from '@/cube/types';
 import { BasicView } from '@/views/basic/basic-view';
 import styles from '@/views/basic/basic-view.module.css';
 
@@ -15,7 +15,7 @@ describe('BasicView selection contract', () => {
     const selectedCount = (container: HTMLElement) =>
         container.querySelectorAll(`.${styles.selected}`).length;
 
-    const build = (cubeSize = 3) => {
+    const build = (cubeSize: CubeSize = 3) => {
         const container = document.createElement('div');
         Object.defineProperty(container, 'clientWidth', { value: 600 });
         Object.defineProperty(container, 'clientHeight', { value: 600 });

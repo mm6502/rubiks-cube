@@ -1,4 +1,4 @@
-import { CubeModel, CubeView, LayoutMode } from '@/cube/types';
+import { CubeModel, CubeSize, CubeView, LayoutMode } from '@/cube/types';
 import { logger } from '@/diagnostics/logger';
 import { getEventBus } from '@/event-bus-accessor';
 import { EventName, ViewStateChangedEvent } from '@/types';
@@ -69,7 +69,7 @@ export class ViewLifecycleManager {
     /**
      * The cube size of the current model (used to filter views).
      */
-    private getActiveCubeSize(): number {
+    private getActiveCubeSize(): CubeSize {
         return this.cubeModel.getReadOnlyModel().getCurrentState().cubeSize ?? 3;
     }
 

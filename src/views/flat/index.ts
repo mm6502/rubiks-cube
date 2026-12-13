@@ -1,4 +1,4 @@
-import { CubeView, SUPPORTED_SIZES } from '@/cube/types';
+import { CubeSize, CubeView, SUPPORTED_SIZES } from '@/cube/types';
 import { ViewFactory } from '@/view-manager/view-registry';
 
 import { FlatView } from './flat-view';
@@ -18,7 +18,7 @@ export const flatViewFactory: ViewFactory = {
         return 'Flat View';
     },
 
-    getSupportedSizes(): number[] {
+    getSupportedSizes(): CubeSize[] {
         return [...SUPPORTED_SIZES];
     },
 

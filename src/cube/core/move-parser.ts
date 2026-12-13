@@ -1,3 +1,4 @@
+import type { CubeSize } from '@/cube/types';
 import type { MoveDefinition } from '@/cube/types/move';
 
 import { CubeInvariants, getCubeInvariants } from './cube-invariants';
@@ -8,7 +9,7 @@ import { getMoveDefinition } from './move-engine';
  * @param moveString - The move notation string (e.g., "R U R' U'")
  * @returns Array of parsed move definitions
  */
-export function parseStringMove(moveString: string, cubeSize: number = 3): MoveDefinition[] {
+export function parseStringMove(moveString: string, cubeSize: CubeSize = 3): MoveDefinition[] {
     const normalized = normalizeMoveNotation(moveString.trim());
     if (normalized.length === 0) {
         throw new Error('Empty move string');

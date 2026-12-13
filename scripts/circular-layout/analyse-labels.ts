@@ -18,6 +18,7 @@
  *
  * Reported per size: the current gap, and the reach that would make it ~0.
  */
+import type { CubeSize } from '@/cube/types';
 import { loadParameters, resolveParameters } from '@/views/circular/svg-generator/generate';
 import type { ParametersFile } from '@/views/circular/svg-generator/generate';
 import { ALL_FACES, faceEllipseGeometry } from '@/views/circular/svg-generator/geometry';
@@ -52,7 +53,7 @@ interface Pt {
  * the *shipped* layout, use `check-shipped.ts`, which loads `parameters.json`
  * directly.
  */
-const C: Record<number, { margin: number; oN: number; oF: number }> = {
+const C: Record<CubeSize, { margin: number; oN: number; oF: number }> = {
     2: { margin: 2.4, oN: 0.05, oF: 0.05 },
     3: { margin: 1.739, oN: 0, oF: 0 },
     4: { margin: 1.474, oN: 0, oF: 0 },
@@ -70,7 +71,7 @@ const C: Record<number, { margin: number; oN: number; oF: number }> = {
  * paired with C's ellipses — a combination that never shipped, assembled because
  * that is the case this analysis set out to measure.
  */
-const RING: Record<number, { d: number; rMin: number; step: number; aspect: number }> = {
+const RING: Record<CubeSize, { d: number; rMin: number; step: number; aspect: number }> = {
     2: { d: 100, rMin: 75, step: 20, aspect: 1.0 },
     3: { d: 100, rMin: 70, step: 15, aspect: 1.0177 },
     4: { d: 113.619, rMin: 79.533, step: 15, aspect: 1.05 },
@@ -79,7 +80,7 @@ const RING: Record<number, { d: number; rMin: number; step: number; aspect: numb
     7: { d: 198.229, rMin: 138.76, step: 15, aspect: 0.95 },
 };
 
-function paramsFor(size: number): CircularSvgParameters {
+function paramsFor(size: CubeSize): CircularSvgParameters {
     const b = RING[size];
     const c = C[size];
     // parameters.json only carries the sizes the app ships, so the file is
@@ -150,7 +151,7 @@ console.log('  N | face | rx x ry   | outward |  old gap |  new gap');
 
 const summary: Record<number, number[]> = {};
 
-for (const size of [2, 3, 4, 5, 6, 7]) {
+for (const size of [2, 3, 4, 5, 6, 7] as const) {
     const p = paramsFor(size);
     const tri = triangleCentroid(p);
     summary[size] = [];

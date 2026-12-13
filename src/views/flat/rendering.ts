@@ -1,4 +1,4 @@
-import { Face, FaceGrid, ReadOnlyCubeModel, resolveCubeColor } from '@/cube/types';
+import { CubeSize, Face, FaceGrid, ReadOnlyCubeModel, resolveCubeColor } from '@/cube/types';
 import { createFlatView } from '@/cube/utils/state-conversion';
 import { computeAvailableContentSize } from '@/cube/utils/view-utils';
 import { MoveExecutedEvent } from '@/types';
@@ -172,7 +172,7 @@ export function createFaceElement(
     face: Face,
     faceGrid: FaceGrid,
     styles: Record<string, string>,
-    cubeSize: number
+    cubeSize: CubeSize
 ): HTMLElement {
     const faceDiv = document.createElement('div');
     faceDiv.className = styles['flat-face'];

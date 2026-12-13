@@ -44,7 +44,7 @@ function faceFromCSSDir(v: Vector3): Face {
  * finishes. Both outcomes settle; a cancelled ramp settles too, which is why the
  * caller does not have to distinguish them.
  */
-export type RotationResult =
+type RotationResult =
     | { kind: 'settled' }
     | { kind: 'animating'; animation: Animation; finished: Promise<boolean> };
 

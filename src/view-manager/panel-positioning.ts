@@ -7,7 +7,7 @@ import { getViewDefaultConfig } from './view-registry';
 /**
  * Represents the saved state of a panel including position, size, and orientation.
  */
-export interface PanelState {
+interface PanelState {
     position: Position2D;
     size: Size2D;
     viewState?: unknown;

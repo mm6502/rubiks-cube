@@ -2,7 +2,7 @@
 // per-cubie interior-face rendering for Basic 2.
 import { describe, expect, it, vi } from 'vitest';
 
-import { Face } from '@/cube/types';
+import { CubeSize, Face } from '@/cube/types';
 
 import {
     STICKER_LIFT_PX,
@@ -323,7 +323,7 @@ describe('cubie-rendering - data-face contract', () => {
 
 describe('cubie-rendering - resizeCubies', () => {
     function makeState(
-        cubeSize: number,
+        cubeSize: CubeSize,
         cubieSize: number,
         /**
          * Give every surface cubie a sticker on its outward-facing sides.

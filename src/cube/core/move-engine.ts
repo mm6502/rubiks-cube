@@ -1,6 +1,6 @@
 import { CubeInvariants, getCubeInvariants } from '@/cube/core/cube-invariants';
 import { LayerManager } from '@/cube/core/layer-manager';
-import { CubeState, Cubie, CubieType, ReadonlyCubie } from '@/cube/types';
+import { CubeSize, CubeState, Cubie, CubieType, ReadonlyCubie } from '@/cube/types';
 import { MoveDefinition, MoveResult } from '@/cube/types/move';
 import { createCubieFromCubie } from '@/cube/utils/cubie';
 import { rotatePosition3D, toActual, toCentered } from '@/cube/utils/math';
@@ -33,7 +33,7 @@ import { CubeStateUtils } from '@/cube/utils/state-conversion';
  */
 export class MoveEngine {
     private invariants: CubeInvariants;
-    private cubeSize: number;
+    private cubeSize: CubeSize;
 
     /**
      * Create a new MoveEngine (stateless throwaway wrapper)

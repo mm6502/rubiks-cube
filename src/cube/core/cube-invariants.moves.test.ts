@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { CubeInvariants, MoveTable } from '@/cube/core/cube-invariants';
 import { createCubeInvariants } from '@/cube/core/cube-invariants';
-import { Axis, CubieType, Position3D } from '@/cube/types';
+import { Axis, CubeSize, CubieType, Position3D } from '@/cube/types';
 import { mod } from '@/cube/utils/math';
 
 type FaceMoveName = 'U' | 'D' | 'L' | 'R' | 'F' | 'B';
@@ -91,7 +91,8 @@ describe('cube invariants move coverage', () => {
                 7: ['2M', "2M'", '2M2', '3E', '3E2', "4S'", '6M2'],
             };
             for (const [cubeSize, names] of Object.entries(expectedBySize)) {
-                const definitions = createCubeInvariants(Number(cubeSize)).moveDefinitions;
+                const size = Number(cubeSize) as CubeSize;
+                const definitions = createCubeInvariants(size).moveDefinitions;
                 for (const name of names) {
                     expect(definitions.get(name)?.canonicalFamily, `${cubeSize}:${name}`).toBe(
                         'slice'
@@ -101,7 +102,7 @@ describe('cube invariants move coverage', () => {
         });
 
         it('tags numbered-wide spellings and their variants as wide on sizes 4+', () => {
-            for (const cubeSize of [4, 5, 7]) {
+            for (const cubeSize of [4, 5, 7] as const) {
                 const definitions = createCubeInvariants(cubeSize).moveDefinitions;
                 // 2Rw/3Uw exist for every size > 3 (turnCount 2..last).
                 for (const name of ['2Rw', "2Rw'", '2Rw2', '3Uw', '3Uw2', "3Uw'"]) {
@@ -153,7 +154,7 @@ describe('cube invariants move coverage', () => {
         it('never emits a bare numbered-wide spelling without a table entry', () => {
             // The wide exception in the icon resolver is only a defensive
             // fallback; the table itself must cover the spellings it grants.
-            for (const cubeSize of [4, 5, 6, 7]) {
+            for (const cubeSize of [4, 5, 6, 7] as const) {
                 const definitions = createCubeInvariants(cubeSize).moveDefinitions;
                 const last = cubeSize - 1;
                 for (let turnCount = 2; turnCount <= last; turnCount++) {

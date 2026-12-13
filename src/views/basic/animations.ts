@@ -9,7 +9,7 @@ import { axisToCss } from './rotation-math';
 /**
  * Animation configuration for the Basic view.
  */
-export type BasicAnimationConfig = {
+type BasicAnimationConfig = {
     /** Duration in milliseconds */
     duration: number;
     /** CSS easing function */
@@ -31,7 +31,7 @@ export const DEFAULT_BASIC_ANIMATION_CONFIG: BasicAnimationConfig = {
 /**
  * How one rotation animation is started.
  */
-export type RotationAnimationOptions = {
+type RotationAnimationOptions = {
     /**
      * Transform text placed *before* the rotation in every keyframe, and
      * {@link suffix} after it. The caller composes its own stack this way: view
@@ -181,7 +181,7 @@ export function animateTransformPair(
 /**
  * Result of starting a layer animation.
  */
-export type AnimateMoveResult = {
+type AnimateMoveResult = {
     animation: Animation;
     pivot: HTMLElement;
     cubieElements: HTMLElement[];

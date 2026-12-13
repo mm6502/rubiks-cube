@@ -26,7 +26,7 @@ describe('Face Animation', () => {
          * being wrong at every larger size. That is what let U/R/B silently stop
          * animating their on-face stickers above 3×3 while D/L/F kept working.
          */
-        const SIZES = [2, 3, 4, 5];
+        const SIZES = [2, 3, 4, 5] as const;
         const LAST_LAYER_FACES: Face[] = [Face.R, Face.U, Face.B];
 
         it.each(SIZES)('affects the right face for every face move at size %i', cubeSize => {

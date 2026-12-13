@@ -2,7 +2,14 @@ import { getCubeInvariants } from '@/cube/core/cube-invariants';
 import { MoveHistory } from '@/cube/core/move-history';
 import { getInverseMoveString, parseStringMove } from '@/cube/core/move-parser';
 import { StateManager } from '@/cube/core/state-manager';
-import { CubeModel, CubeState, MoveDefinition, MoveResult, ReadOnlyCubeModel } from '@/cube/types';
+import {
+    CubeModel,
+    CubeSize,
+    CubeState,
+    MoveDefinition,
+    MoveResult,
+    ReadOnlyCubeModel,
+} from '@/cube/types';
 import { getEventBus } from '@/event-bus-accessor';
 import { Command, CommandGenerationOptions, EventName, MoveRequestedEvent } from '@/types';
 
@@ -23,7 +30,7 @@ import { logger } from './diagnostics/logger';
  * face pair plus a cube reorientation and adds no entropy — so below size 4
  * only the outer faces qualify.
  */
-function isEligibleScrambleMove(move: MoveDefinition, cubeSize: number): boolean {
+function isEligibleScrambleMove(move: MoveDefinition, cubeSize: CubeSize): boolean {
     if (move.layerIndices.length !== 1) return false;
     if (cubeSize < 4) {
         const layer = move.layerIndices[0];
@@ -54,7 +61,7 @@ function isNumberedSliceName(name: string): boolean {
  * numbered spelling where one exists — the shortest bare alias never reaches
  * the emitted scramble. Face turns are singletons and pass through unchanged.
  */
-function buildScramblePool(cubeSize: number): MoveDefinition[] {
+function buildScramblePool(cubeSize: CubeSize): MoveDefinition[] {
     // Representative per physical turn. When a turn has both a bare (M) and a
     // numbered (2M) alias, the numbered one wins and the bare M/E/S exception
     // is dropped; this is order-independent because only a numbered spelling
@@ -80,7 +87,7 @@ function buildScramblePool(cubeSize: number): MoveDefinition[] {
 export class CubeController implements CubeModel, ReadOnlyCubeModel {
     private stateManager: StateManager;
     private moveHistory: MoveHistory;
-    private readonly cubeSize: number;
+    private readonly cubeSize: CubeSize;
     private readonly boundMoveRequested: (event: MoveRequestedEvent) => void;
     private readonly boundUndoRequested: (event: any) => void;
     private readonly boundRedoRequested: (event: any) => void;
@@ -90,7 +97,7 @@ export class CubeController implements CubeModel, ReadOnlyCubeModel {
      * Create a new CubeController.
      * @param cubeSize The size of the cube (default is 3 for 3x3x3).
      */
-    constructor(cubeSize: number = 3) {
+    constructor(cubeSize: CubeSize = 3) {
         this.cubeSize = cubeSize;
         this.stateManager = new StateManager(cubeSize);
         this.moveHistory = new MoveHistory();
@@ -122,7 +129,7 @@ export class CubeController implements CubeModel, ReadOnlyCubeModel {
     /**
      * Get the size of this cube (e.g. 3 for 3x3x3).
      */
-    getCubeSize(): number {
+    getCubeSize(): CubeSize {
         return this.cubeSize;
     }
 

@@ -1,4 +1,4 @@
-import { Axis, Face } from '@/cube/types';
+import { Axis, CubeSize, Face } from '@/cube/types';
 import { facePositionTo3D } from '@/cube/utils/sticker-position';
 
 /**
@@ -186,7 +186,7 @@ export function triangleCentroid(params: CircularSvgParameters): Point2D {
 }
 
 /** Outer ring radius for a cube of the given size. */
-export function outerRadius(cubeSize: number, params: CircularSvgParameters): number {
+export function outerRadius(cubeSize: CubeSize, params: CircularSvgParameters): number {
     return params.innerRadius + (cubeSize - 1) * params.ringStep;
 }
 
@@ -200,7 +200,7 @@ export function outerRadius(cubeSize: number, params: CircularSvgParameters): nu
 export function ringRadius(
     axis: Axis,
     layerIndex: number,
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: CircularSvgParameters
 ): number {
     return axis === Axis.Z
@@ -236,7 +236,7 @@ export function ringLayerFor(
     face: Face,
     facePosition: number,
     axis: Axis,
-    cubeSize: number
+    cubeSize: CubeSize
 ): number {
     const position = facePositionTo3D(facePosition, face, cubeSize);
     // Position3D keys are lowercase while Axis values are uppercase.
@@ -247,7 +247,7 @@ export function ringLayerFor(
 export function stickerPosition(
     face: Face,
     facePosition: number,
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: CircularSvgParameters
 ): Point2D {
     const centres = axisCentres(params);
@@ -290,7 +290,7 @@ export function stickerPosition(
 // fallow-ignore-next-line unused-export
 export function faceStickerPositions(
     face: Face,
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: CircularSvgParameters
 ): Point2D[] {
     return Array.from({ length: cubeSize * cubeSize }, (_, facePosition) =>
@@ -298,7 +298,7 @@ export function faceStickerPositions(
     );
 }
 
-export interface FaceEllipseGeometry {
+interface FaceEllipseGeometry {
     cx: number;
     cy: number;
     rx: number;
@@ -313,7 +313,11 @@ export interface FaceEllipseGeometry {
  * This is the point ghosts are placed *away* from, and the point the face
  * ellipse is centred on, so both callers share one definition.
  */
-export function faceCentroid(face: Face, cubeSize: number, params: CircularSvgParameters): Point2D {
+export function faceCentroid(
+    face: Face,
+    cubeSize: CubeSize,
+    params: CircularSvgParameters
+): Point2D {
     const positions = faceStickerPositions(face, cubeSize, params);
     return {
         x: positions.reduce((sum, p) => sum + p.x, 0) / positions.length,
@@ -337,7 +341,7 @@ export function faceCentroid(face: Face, cubeSize: number, params: CircularSvgPa
  */
 export function faceEllipseGeometry(
     face: Face,
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: CircularSvgParameters
 ): FaceEllipseGeometry {
     const positions = faceStickerPositions(face, cubeSize, params);
@@ -396,7 +400,7 @@ function stickerGridSpan(
     };
 }
 
-export interface LabelGeometry {
+interface LabelGeometry {
     axis: Axis;
     layerIndex: number;
     /** Top-left corner of the label box. */
@@ -413,7 +417,7 @@ export interface LabelGeometry {
 export function labelGeometry(
     axis: Axis,
     layerIndex: number,
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: CircularSvgParameters
 ): LabelGeometry {
     const centre = axisCentres(params)[axis];
@@ -446,7 +450,7 @@ export function labelGeometry(
 export function labelOrdinal(
     axis: Axis,
     layerIndex: number,
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: CircularSvgParameters
 ): number {
     const radius = ringRadius(axis, layerIndex, cubeSize, params);

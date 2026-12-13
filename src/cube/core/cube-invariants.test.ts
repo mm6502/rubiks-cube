@@ -6,7 +6,7 @@ import {
     computeEdgeOrientationDelta,
     createCubeInvariants,
 } from '@/cube/core/cube-invariants';
-import { Axis, CubieType, MoveDefinition, QuarterTurn, Vector3 } from '@/cube/types';
+import { Axis, CubeSize, CubieType, MoveDefinition, QuarterTurn, Vector3 } from '@/cube/types';
 import {
     getCanonicalIndexFromInvariants as getCanonicalIndex,
     getCubieTypeFromPosition,
@@ -21,7 +21,7 @@ import {
 } from '@/cube/utils/math';
 import { logger } from '@/diagnostics/logger';
 
-const faceMovesFor = (cubeSize: number): ReadonlyArray<MoveDefinition> => {
+const faceMovesFor = (cubeSize: CubeSize): ReadonlyArray<MoveDefinition> => {
     const last = cubeSize - 1;
     return [
         { name: 'U', axis: Axis.Y, layerIndices: [last], angle: QuarterTurn.QUARTER },
@@ -33,7 +33,7 @@ const faceMovesFor = (cubeSize: number): ReadonlyArray<MoveDefinition> => {
     ] satisfies ReadonlyArray<MoveDefinition>;
 };
 
-const wideMovesFor = (cubeSize: number): ReadonlyArray<MoveDefinition> => {
+const wideMovesFor = (cubeSize: CubeSize): ReadonlyArray<MoveDefinition> => {
     if (cubeSize < 2) {
         return [] satisfies ReadonlyArray<MoveDefinition>;
     }
@@ -77,7 +77,7 @@ const wideMovesFor = (cubeSize: number): ReadonlyArray<MoveDefinition> => {
     ] satisfies ReadonlyArray<MoveDefinition>;
 };
 
-const sliceMovesFor = (cubeSize: number): ReadonlyArray<MoveDefinition> => {
+const sliceMovesFor = (cubeSize: CubeSize): ReadonlyArray<MoveDefinition> => {
     if (cubeSize < 3) {
         return [] satisfies ReadonlyArray<MoveDefinition>;
     }
@@ -124,7 +124,7 @@ const sliceMovesFor = (cubeSize: number): ReadonlyArray<MoveDefinition> => {
     return moves satisfies ReadonlyArray<MoveDefinition>;
 };
 
-const rotationMovesFor = (cubeSize: number): ReadonlyArray<MoveDefinition> => {
+const rotationMovesFor = (cubeSize: CubeSize): ReadonlyArray<MoveDefinition> => {
     const layers = Array.from({ length: cubeSize }, (_, index) => index);
 
     return [
@@ -189,8 +189,14 @@ describe('CubeInvariants', () => {
         });
 
         it('should throw for invalid cube sizes', () => {
-            expect(() => createCubeInvariants(0)).toThrow('Cube size must be at least 2');
-            expect(() => createCubeInvariants(1)).toThrow('Cube size must be at least 2');
+            // Sizes outside the supported range are rejected at the boundary
+            // via isSupportedSize; the cast below simulates an untrusted value.
+            expect(() => createCubeInvariants(0 as CubeSize)).toThrow(
+                'Cube size must be at least 2'
+            );
+            expect(() => createCubeInvariants(1 as CubeSize)).toThrow(
+                'Cube size must be at least 2'
+            );
         });
     });
 
@@ -658,7 +664,7 @@ describe('CubeInvariants', () => {
         };
 
         const verifyCategoryMove = (
-            cubeSize: number,
+            cubeSize: CubeSize,
             invariants: CubeInvariants,
             move: MoveDefinition,
             descriptor: CategoryDescriptor,
@@ -698,7 +704,7 @@ describe('CubeInvariants', () => {
         };
 
         const verifyMoveSet = (
-            cubeSize: number,
+            cubeSize: CubeSize,
             invariants: CubeInvariants,
             moves: ReadonlyArray<MoveDefinition>,
             categories: readonly CategoryKey[]
@@ -804,7 +810,7 @@ describe('CubeInvariants', () => {
         });
 
         describe('cubology invariants', () => {
-            const checkCube = (cubeSize: number, expectParity: boolean): void => {
+            const checkCube = (cubeSize: CubeSize, expectParity: boolean): void => {
                 const invariants = createCubeInvariants(cubeSize);
                 const moveSets = [
                     faceMovesFor(cubeSize),

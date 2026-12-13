@@ -6,23 +6,23 @@ type PointerLike = {
     clientY: number;
 };
 
-export type DragCallbacks = {
+type DragCallbacks = {
     onDragStart?: (gesture: DragGesture) => void;
     onDragUpdate?: (gesture: DragGesture) => void;
     onDragEnd?: (gesture: DragGesture) => void;
 };
 
-export type DragStateMachineOptions = {
+type DragStateMachineOptions = {
     dragThresholdPx?: number;
     /** Minimum drag distance (px) required to treat a gesture as a "far" drag (e.g. 180° move). */
     farDragThresholdPx?: number;
 };
 
-export type PointerDownOptions = {
+type PointerDownOptions = {
     rotationCenter?: Point2D;
 };
 
-export type PointerUpResult = {
+type PointerUpResult = {
     wasTap: boolean;
     gesture?: DragGesture;
 };

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { Map as IMap } from 'immutable';
 
 import { CubieManager } from '@/cube/core/cubie-manager';
-import { CubieId, CubieType } from '@/cube/types';
+import { CubeSize, CubieId, CubieType } from '@/cube/types';
 import { Sticker, StickerId } from '@/cube/types/sticker';
 
 describe('CubieManager', () => {
@@ -18,14 +18,12 @@ describe('CubieManager', () => {
             expect(() => new CubieManager(5)).not.toThrow();
         });
 
-        it('should throw for invalid cube sizes', () => {
-            // Arrange
-            // (no specific setup needed)
-
-            // Act & Assert
-            expect(() => new CubieManager(1)).toThrow('Cube size must be at least 2');
-            expect(() => new CubieManager(0)).toThrow('Cube size must be at least 2');
-            expect(() => new CubieManager(-1)).toThrow('Cube size must be at least 2');
+        it('should not validate cube size (enforced by the CubeSize type)', () => {
+            // The constructor takes a CubeSize; invalid sizes are rejected at
+            // the boundary via isSupportedSize, so no runtime check remains.
+            expect(() => new CubieManager(1 as CubeSize)).not.toThrow();
+            expect(() => new CubieManager(0 as CubeSize)).not.toThrow();
+            expect(() => new CubieManager(-1 as CubeSize)).not.toThrow();
         });
     });
 

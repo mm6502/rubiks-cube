@@ -2,7 +2,7 @@
 import { getCubeInvariants } from '@/cube/core/cube-invariants';
 
 import { CubeController } from './cube-controller';
-import { CubieType } from './cube/types';
+import { CubieType, SUPPORTED_SIZES } from './cube/types';
 
 /**
  * Map of center-cubie ID to its position, used to assert that a scramble
@@ -127,7 +127,7 @@ describe('CubeController Core Functionality', () => {
             // and drops the bare M/E/S exception (per the scramble design), so
             // for sizes 4+ no emitted move is a bare M/E/S, and each physical
             // (axis, layer, angle) is always spelled the same way.
-            for (const size of [3, 4, 5]) {
+            for (const size of SUPPORTED_SIZES.filter(s => s >= 3)) {
                 const cube = new CubeController(size);
                 const moves = cube.scramble(40);
                 const defs = getCubeInvariants(size).moveDefinitions;
@@ -150,7 +150,7 @@ describe('CubeController Core Functionality', () => {
         });
 
         it('never repeats a rotation axis on consecutive moves', () => {
-            const sizes = [2, 3, 4, 5, 6, 7];
+            const sizes = SUPPORTED_SIZES;
             for (const size of sizes) {
                 const cube = new CubeController(size);
                 const moves = cube.scramble();
@@ -205,7 +205,7 @@ describe('CubeController Core Functionality', () => {
         });
 
         it('displaces at least one center cubie for sizes 4+', () => {
-            for (const size of [4, 5, 7]) {
+            for (const size of [4, 5, 7] as const) {
                 const cube = new CubeController(size);
                 const before = centerIdToPosition(cube);
                 cube.scramble();

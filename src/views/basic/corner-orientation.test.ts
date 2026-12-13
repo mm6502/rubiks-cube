@@ -2,6 +2,8 @@
 // on non-3x3 cubes in Basic 2 view.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { CubeSize } from '@/cube/types';
+
 describe('corner-orientation - verify sticker currentFace after non-3 moves', () => {
     afterEach(() => {
         vi.restoreAllMocks();
@@ -156,7 +158,7 @@ describe('corner-orientation - verify sticker currentFace after non-3 moves', ()
  */
 function getExpectedCornerFaces(
     position: { x: number; y: number; z: number },
-    cubeSize: number
+    cubeSize: CubeSize
 ): string[] {
     const max = cubeSize - 1;
     const faces: string[] = [];

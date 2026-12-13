@@ -1,4 +1,4 @@
-import { Axis, Face } from '@/cube/types';
+import { Axis, CubeSize, Face } from '@/cube/types';
 import { calculateStickerPositionOnFace, facePositionTo3D } from '@/cube/utils/sticker-position';
 
 import {
@@ -46,7 +46,7 @@ import {
  */
 
 /** Per-class offset as a multiple of the sticker radius, tunable per size. */
-export interface GhostParameters {
+interface GhostParameters {
     /** Offset of a ghost from its target, in sticker radii. */
     radiusOffset: number;
 }
@@ -80,7 +80,7 @@ export interface GhostSpec {
  * Z's radius grows with the coordinate, X and Y's shrinks, so the rank is the
  * coordinate itself on Z and its complement elsewhere.
  */
-export function radiusRank(axis: Axis, layerIndex: number, cubeSize: number): number {
+export function radiusRank(axis: Axis, layerIndex: number, cubeSize: CubeSize): number {
     return axis === Axis.Z ? layerIndex : cubeSize - 1 - layerIndex;
 }
 
@@ -88,7 +88,7 @@ export function radiusRank(axis: Axis, layerIndex: number, cubeSize: number): nu
 function cubieStickerIds(
     face: Face,
     facePosition: number,
-    cubeSize: number
+    cubeSize: CubeSize
 ): Array<{ face: Face; facePosition: number; id: string }> {
     const position = facePositionTo3D(facePosition, face, cubeSize);
     const maxIndex = cubeSize - 1;
@@ -130,7 +130,7 @@ function cubieStickerIds(
  * together. The per-face `index` restarts at zero for each face.
  */
 export function allGhosts(
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: CircularSvgParameters,
     ghostParams: GhostParameters
 ): GhostSpec[] {
@@ -187,7 +187,7 @@ export function allGhosts(
 function buildGhost(
     target: { face: Face; facePosition: number },
     other: { face: Face; facePosition: number; id: string },
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: CircularSvgParameters,
     ghostParams: GhostParameters,
     index: number,
