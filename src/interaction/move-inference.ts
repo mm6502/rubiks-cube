@@ -1,4 +1,4 @@
-import { Axis, Face, Position3D, QuarterTurn, Vector3 } from '@/cube/types';
+import { Axis, CubeSize, Face, Position3D, QuarterTurn, Vector3 } from '@/cube/types';
 import { FACE_BASIS } from '@/cube/utils/face-utils';
 import { cross3, dot3, negate3, rotatePosition3D, subtract3, toCentered } from '@/cube/utils/math';
 import { facePositionTo3D } from '@/cube/utils/sticker-position';
@@ -8,7 +8,7 @@ import { DragDirection, MoveInferenceInput } from './types';
 /** Threshold distance in pixels for inferring a 180° move from a drag gesture. */
 const DEFAULT_FAR_DRAG_THRESHOLD_PX = 60;
 
-export type WholeCubeNotationPolicy = (deltaX: number, deltaY: number) => string | undefined;
+type WholeCubeNotationPolicy = (deltaX: number, deltaY: number) => string | undefined;
 
 /**
  * Infer a layer move from drag direction and sticker location.
@@ -55,7 +55,7 @@ export function toFar(notation: string): string {
 /**
  * Map axis+layer into base notation (without prime modifier).
  */
-export function axisLayerToMoveBase(axis: Axis, layerIndex: number, cubeSize: number): string {
+export function axisLayerToMoveBase(axis: Axis, layerIndex: number, cubeSize: CubeSize): string {
     const last = cubeSize - 1;
 
     if (axis === Axis.X) {
@@ -85,7 +85,7 @@ export function axisLayerToNotation(
     axis: Axis,
     layerIndex: number,
     isClockwise: boolean,
-    cubeSize: number
+    cubeSize: CubeSize
 ): string {
     const base = axisLayerToMoveBase(axis, layerIndex, cubeSize);
     return isClockwise ? base : `${base}'`;
@@ -110,7 +110,7 @@ export function notationForSignedAngle(
     axis: Axis,
     layerIndex: number,
     angle: QuarterTurn,
-    cubeSize: number
+    cubeSize: CubeSize
 ): string {
     return buildMoveNotation(axis, layerIndex, angle, cubeSize);
 }
@@ -145,12 +145,9 @@ export function inferWholeCubeMove(
     return policy(deltaX, deltaY);
 }
 
-function validateInput(face: Face, row: number, col: number, cubeSize: number): void {
+function validateInput(face: Face, row: number, col: number, cubeSize: CubeSize): void {
     if (!Object.values(Face).includes(face)) {
         throw new Error(`Unsupported face: ${String(face)}`);
-    }
-    if (!Number.isInteger(cubeSize) || cubeSize < 2) {
-        throw new Error(`Invalid cube size: ${cubeSize}`);
     }
     if (!Number.isInteger(row) || row < 0 || row >= cubeSize) {
         throw new Error(`Invalid row index: ${row}`);
@@ -204,7 +201,7 @@ function buildMoveNotation(
     axis: Axis,
     layerIndex: number,
     angle: QuarterTurn,
-    cubeSize: number
+    cubeSize: CubeSize
 ): string {
     const moveBase = axisLayerToMoveBase(axis, layerIndex, cubeSize);
 

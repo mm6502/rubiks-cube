@@ -1,6 +1,6 @@
 import { Map as IMap } from 'immutable';
 
-import { CubieSubType, Face, Vector3 } from '@/cube/types';
+import { CubeSize, CubieSubType, Face, Vector3 } from '@/cube/types';
 import { Cubie, CubieId, CubieType, ReadonlyCubie } from '@/cube/types/cubie';
 import { Sticker, StickerId } from '@/cube/types/sticker';
 import { computeStickerFace } from '@/cube/utils/face-utils';
@@ -13,7 +13,7 @@ import { calculateStickerPositionOnFace } from '@/cube/utils/sticker-position';
  * @param cubie Incoming cubie (producer output)
  * @param cubeSize The size of the cube (needed to recompute sticker face/position)
  */
-export function createCubieFromCubie(cubie: Cubie, cubeSize: number): Cubie {
+export function createCubieFromCubie(cubie: Cubie, cubeSize: CubeSize): Cubie {
     // Freeze each sticker object to prevent runtime mutation of sticker fields
     const stickerEntries: Array<[StickerId, Sticker]> = [];
 
@@ -78,7 +78,7 @@ export function createVirtualCenterCubieId(face: Face): CubieId {
  * Classify a centered coordinate into a CubieType (CORNER/EDGE/CENTER).
  * Returns undefined for interior positions that are not part of the surface.
  */
-export function classifyCubieType(centered: Vector3, cubeSize: number): CubieType | undefined {
+export function classifyCubieType(centered: Vector3, cubeSize: CubeSize): CubieType | undefined {
     const maxCoord = (cubeSize - 1) / 2;
     const extremes = [centered.x, centered.y, centered.z].filter(value =>
         isExtreme(value, maxCoord)
@@ -102,7 +102,7 @@ export function classifyCubieType(centered: Vector3, cubeSize: number): CubieTyp
  */
 export function classifyCubieSubType(
     centered: Vector3,
-    cubeSize: number
+    cubeSize: CubeSize
 ): CubieSubType | undefined {
     // Determine how many coordinates are on the extreme (face) plane.  This
     // tells us whether the position is a corner (3), edge (2), or center (1).
@@ -139,7 +139,7 @@ export function classifyCubieSubType(
  * Helper to classify a center cubie based on its two non-extreme components.
  * Returns FIXED_CENTER, X_CENTER, or OBLIQUE_CENTER depending on symmetry.
  */
-function classifyCenterSubType(values: number[], cubeSize: number): CubieSubType {
+function classifyCenterSubType(values: number[], cubeSize: CubeSize): CubieSubType {
     const absValues = values.map(value => Math.abs(value));
     const zeroCount = absValues.filter(value => approximatelyEqual(value, 0)).length;
 

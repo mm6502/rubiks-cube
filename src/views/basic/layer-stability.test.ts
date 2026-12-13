@@ -9,7 +9,16 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { Map as IMap } from 'immutable';
 
-import { Axis, Cubie, CubieType, Face, QuarterTurn, Sticker, StickerId } from '@/cube/types';
+import {
+    Axis,
+    CubeSize,
+    Cubie,
+    CubieType,
+    Face,
+    QuarterTurn,
+    Sticker,
+    StickerId,
+} from '@/cube/types';
 
 import { buildCubieElement, updateCubiePositions } from './cubie-rendering';
 
@@ -58,7 +67,7 @@ function makeCubie(id: string, position: { x: number; y: number; z: number }): C
  */
 function expectedTransform(
     position: { x: number; y: number; z: number },
-    cubeSize: number,
+    cubeSize: CubeSize,
     faceSize: number
 ): string {
     const cubieSize = faceSize / cubeSize;
@@ -76,7 +85,7 @@ function expectedTransform(
  */
 function buildCubeElement(
     faceSize: number,
-    cubeSize: number
+    cubeSize: CubeSize
 ): HTMLElement & { cubieSize?: number } {
     const cubeElement = document.createElement('div') as HTMLElement & { cubieSize?: number };
     cubeElement.style.width = `${faceSize}px`;

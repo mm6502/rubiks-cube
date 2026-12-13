@@ -18,7 +18,7 @@
  * canvas, so including it would make the measurement circular.
  */
 
-export interface Bounds {
+interface Bounds {
     x0: number;
     y0: number;
     x1: number;

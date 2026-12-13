@@ -278,7 +278,7 @@ describe('circular svg generator — geometry fidelity against the 3x3 reference
 
     describe('size variation', () => {
         it('produces N^2 stickers per face at every supported size', () => {
-            for (const size of [2, 3, 4, 5]) {
+            for (const size of [2, 3, 4, 5] as const) {
                 for (const face of ALL_FACES) {
                     for (let position = 0; position < size * size; position++) {
                         expect(() =>
@@ -290,7 +290,7 @@ describe('circular svg generator — geometry fidelity against the 3x3 reference
         });
 
         it('puts every sticker at the intersection of exactly two rings', () => {
-            for (const size of [2, 3, 4, 5]) {
+            for (const size of [2, 3, 4, 5] as const) {
                 const centres = axisCentres(REFERENCE_PARAMS);
                 for (const face of ALL_FACES) {
                     for (let position = 0; position < size * size; position++) {

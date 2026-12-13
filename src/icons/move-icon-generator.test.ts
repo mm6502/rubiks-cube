@@ -1,3 +1,5 @@
+import { SUPPORTED_SIZES } from '@/cube/types';
+
 import { COMMANDS_ICONS, MOVE_ICONS } from './index';
 import {
     MOVE_ICON_PRESETS,
@@ -413,7 +415,7 @@ describe('resolveMoveIcon (size-specific icon fallback)', () => {
         // Every notation in MOVE_ICON_PRESETS must resolve as 'exact' on every
         // supported size — a full 3x3-standard regression sentinel.
         const allPresets = Object.keys(MOVE_ICON_PRESETS);
-        for (const cubeSize of [2, 3, 4, 5, 6, 7]) {
+        for (const cubeSize of SUPPORTED_SIZES) {
             for (const move of allPresets) {
                 const result = resolveMoveIcon(move, cubeSize);
                 expect(result?.kind, `${cubeSize}:${move}`).toBe('exact');

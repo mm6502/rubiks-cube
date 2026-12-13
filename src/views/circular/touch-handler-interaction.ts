@@ -6,7 +6,7 @@
  * intended and turns it into cube-move notations.
  */
 import { Application } from '@/application';
-import { Axis } from '@/cube/types';
+import { Axis, CubeSize } from '@/cube/types';
 import {
     axisLayerToNotation,
     inferMoveFromFaceRotation,
@@ -311,7 +311,7 @@ function getSelectedAxis(state: TouchHandlerState): Axis | undefined {
  * Return the axis for which all layers are selected, or `undefined`.
  * Used to collapse a full-axis selection into a single whole-cube move.
  */
-function getFullySelectedAxis(state: TouchHandlerState, cubeSize: number): Axis | undefined {
+function getFullySelectedAxis(state: TouchHandlerState, cubeSize: CubeSize): Axis | undefined {
     for (const axis of [Axis.X, Axis.Y, Axis.Z]) {
         let allSelected = true;
         for (let layer = 0; layer < cubeSize; layer += 1) {

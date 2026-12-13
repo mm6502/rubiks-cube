@@ -5,7 +5,7 @@
  * halo hit-target, cancel zone, drag label, drag-decision indicator, and
  * face-selection styling.
  */
-import { Face } from '@/cube/types';
+import { CubeSize, Face } from '@/cube/types';
 import { LayoutMode } from '@/cube/types/view';
 import { normalize2 } from '@/cube/utils/math';
 import { computeFaceScreenBasis } from '@/interaction/drag-decision-overlay';
@@ -154,7 +154,7 @@ function stickerElementAt(
 export function showStickerDragCross(
     s: FlatTouchHandlerState,
     face: Face,
-    cubeSize: number,
+    cubeSize: CubeSize,
     clientX: number,
     clientY: number
 ): void {

@@ -1,5 +1,14 @@
 import { parseStringMove } from '@/cube/core/move-parser';
-import { Axis, CubeState, Face, Position3D, QuarterTurn, StickerId, Vector2 } from '@/cube/types';
+import {
+    Axis,
+    CubeSize,
+    CubeState,
+    Face,
+    Position3D,
+    QuarterTurn,
+    StickerId,
+    Vector2,
+} from '@/cube/types';
 import { MoveDefinition } from '@/cube/types/move';
 import { getFaceRotationAxis, getPositionKey } from '@/cube/utils';
 import { MoveExecutedEvent } from '@/types';
@@ -15,7 +24,7 @@ import { StickerLookupMap } from './types';
  * @field easing - CSS easing function for the animation
  * @field steps - Number of keyframes to generate for curved animations
  */
-export type AnimationConfig = {
+type AnimationConfig = {
     duration: number; // milliseconds
     easing: string; // CSS easing function
     steps: number; // Number of keyframes to generate for curved animations
@@ -57,7 +66,7 @@ const AXIS_TO_FACES: Record<Axis, Face[]> = {
  *
  * @internal
  */
-export function getAffectedFaces(move: MoveDefinition, cubeSize: number): Face[] {
+export function getAffectedFaces(move: MoveDefinition, cubeSize: CubeSize): Face[] {
     const faces = AXIS_TO_FACES[move.axis];
     const affectedFaces: Face[] = [];
     const lastLayer = cubeSize - 1;

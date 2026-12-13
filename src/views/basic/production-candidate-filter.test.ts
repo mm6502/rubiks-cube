@@ -12,7 +12,7 @@
 // what calls `reanchorSelection` → `stickerCandidates()` in production, so
 // asserting on the sticker the view reports exercises the real filter.
 import { CubeController } from '@/cube-controller';
-import { SUPPORTED_SIZES } from '@/cube/types';
+import { CubeSize, SUPPORTED_SIZES } from '@/cube/types';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
 import { BasicView } from '@/views/basic/basic-view';
 import styles from '@/views/basic/basic-view.module.css';
@@ -24,7 +24,7 @@ interface Fixture {
     dispose: () => void;
 }
 
-function createFixture(cubeSize: number): Fixture {
+function createFixture(cubeSize: CubeSize): Fixture {
     const container = document.createElement('div');
     Object.defineProperty(container, 'clientWidth', { value: 600 });
     Object.defineProperty(container, 'clientHeight', { value: 600 });

@@ -1,5 +1,5 @@
 // Navigation utilities for Flat T-shaped cube view.
-import { Face, ReadOnlyCubeModel, StickerId } from '@/cube/types';
+import { CubeSize, Face, ReadOnlyCubeModel, StickerId } from '@/cube/types';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
 import { getAdjacentStickerOnSurface } from '@/cube/utils/surface-walking';
 import { mapArrowToDirection } from '@/interaction/keyboard-moves';
@@ -52,7 +52,7 @@ function resolveUp(
     currentFace: Face,
     stickerRow: number,
     stickerCol: number,
-    cubeSize: number
+    cubeSize: CubeSize
 ): { newFace: Face; newPos: number } {
     if (stickerRow === 0) {
         if (row > 0 && layout[row - 1][col]) {
@@ -75,7 +75,7 @@ function resolveDown(
     currentFace: Face,
     stickerRow: number,
     stickerCol: number,
-    cubeSize: number
+    cubeSize: CubeSize
 ): { newFace: Face; newPos: number } {
     if (stickerRow === cubeSize - 1) {
         if (row < layout.length - 1 && layout[row + 1][col]) {
@@ -95,7 +95,7 @@ function resolveLeft(
     currentFace: Face,
     stickerRow: number,
     stickerCol: number,
-    cubeSize: number
+    cubeSize: CubeSize
 ): { newFace: Face; newPos: number } {
     if (stickerCol === 0) {
         if (col > 0 && layout[row][col - 1]) {
@@ -118,7 +118,7 @@ function resolveRight(
     currentFace: Face,
     stickerRow: number,
     stickerCol: number,
-    cubeSize: number
+    cubeSize: CubeSize
 ): { newFace: Face; newPos: number } {
     if (stickerCol === cubeSize - 1) {
         if (col < layout[row].length - 1 && layout[row][col + 1]) {
@@ -140,7 +140,7 @@ export function getAdjacentPos(
     currentFace: Face,
     currentPos: number,
     dir: NavDirection,
-    cubeSize: number = 3
+    cubeSize: CubeSize = 3
 ): { newFace: Face; newPos: number } | undefined {
     const layout: (Face | null)[][] = [
         [null, Face.U, null, null],

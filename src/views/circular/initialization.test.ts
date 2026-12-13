@@ -504,7 +504,7 @@ describe('initialization', () => {
         expect(() => initialization.buildStickerLookupMap(svg)).toThrow(/data-cube-size/);
     });
 
-    it('U4: throws when data-cube-size is not a positive integer', () => {
+    it('U4: throws when data-cube-size is not a supported size', () => {
         // Arrange
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('data-cube-size', '0');

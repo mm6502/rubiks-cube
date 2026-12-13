@@ -1,4 +1,5 @@
 import { MoveHistory } from '@/cube/core/move-history';
+import { CubeSize } from '@/cube/types';
 import { MOVE_ICONS, generateSvgForSymbol, isolateSvgIds, resolveMoveIcon } from '@/icons';
 import buttonStyles from '@/styles/buttons.module.css';
 
@@ -14,9 +15,9 @@ export class MovesViewRenderer {
     /** Index of the item that currently carries the `current` CSS class, or -1 if unknown. */
     private lastCurrentIndex: number = -1;
     /** Active cube size, used to resolve size-specific fallback icons (U4). */
-    private cubeSize: number = 3;
+    private cubeSize: CubeSize = 3;
     /** Cube size used for the last render, so a size change forces a re-render. */
-    private lastRenderCubeSize: number = 3;
+    private lastRenderCubeSize: CubeSize = 3;
 
     constructor(
         private container: HTMLElement,
@@ -56,7 +57,7 @@ export class MovesViewRenderer {
     }
 
     /** Update the active cube size (used to resolve fallback icons). */
-    setCubeSize(cubeSize: number): void {
+    setCubeSize(cubeSize: CubeSize): void {
         this.cubeSize = cubeSize;
     }
 

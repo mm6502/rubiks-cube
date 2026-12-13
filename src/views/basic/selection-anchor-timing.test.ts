@@ -16,7 +16,7 @@
 // stay meaningful if the inference rules themselves change.
 import { Application } from '@/application';
 import { CubeController } from '@/cube-controller';
-import { Face, SUPPORTED_SIZES } from '@/cube/types';
+import { CubeSize, Face, SUPPORTED_SIZES } from '@/cube/types';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
 import { centerFacePosition } from '@/cube/utils/sticker-position';
 import { EventName, MoveExecutedEvent, MoveRequestedEvent } from '@/types';
@@ -60,7 +60,7 @@ afterEach(() => {
  * Builds a Basic view with the front centre selected, plus a recorded
  * MOVE_EXECUTED event, under the requested animation behaviour.
  */
-function build(size: number, mode: AnimationMode): Harness {
+function build(size: CubeSize, mode: AnimationMode): Harness {
     let resolvePending: () => void = () => {};
     const finished = new Promise<void>(resolve => (resolvePending = resolve));
 
@@ -147,7 +147,11 @@ describe('Basic selection anchor is reconciled when the model changes', () => {
      * subscription — the real path — rather than by the test, so the sequence
      * cannot diverge from the app's.
      */
-    async function sequence(mode: AnimationMode, keys: string[], size = 5): Promise<string[]> {
+    async function sequence(
+        mode: AnimationMode,
+        keys: string[],
+        size: CubeSize = 5
+    ): Promise<string[]> {
         const harness = build(size, mode);
 
         for (const key of keys) {

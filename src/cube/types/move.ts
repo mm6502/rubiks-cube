@@ -8,7 +8,7 @@ import { ReadonlyCubie } from '@/cube/types/cubie';
  * glyph without parsing notation strings. Assigned at generation time in
  * {@link buildMoveDefinitions} and carried unchanged onto `'`/`2` variants.
  */
-export type MoveFamily = 'slice' | 'face' | 'wide' | 'rotation';
+type MoveFamily = 'slice' | 'face' | 'wide' | 'rotation';
 
 /**
  * Definition of a single move on the cube

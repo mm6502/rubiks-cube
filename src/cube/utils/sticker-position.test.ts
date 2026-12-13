@@ -351,7 +351,7 @@ describe('centerFacePosition', () => {
 
     it('returns the unique center cell on odd sizes', () => {
         // 3×3, 5×5, 7×7 each have exactly one central cell, so the answer is forced.
-        for (const cubeSize of [3, 5, 7]) {
+        for (const cubeSize of [3, 5, 7] as const) {
             const centerIndex = Math.floor((cubeSize - 1) / 2);
             const expected = centerIndex * cubeSize + centerIndex;
 
@@ -379,7 +379,7 @@ describe('centerFacePosition', () => {
         // `floor(n²/2)` is the tempting shortcut and is correct only on odd sizes;
         // on even sizes it lands on column 0 — an outer layer, which disables the
         // M slice. This is the regression guard for that mistake.
-        for (const cubeSize of [2, 4, 6]) {
+        for (const cubeSize of [2, 4, 6] as const) {
             const naive = Math.floor((cubeSize * cubeSize) / 2);
 
             expect(centerFacePosition(cubeSize), `size ${cubeSize}`).not.toBe(naive);
@@ -387,7 +387,7 @@ describe('centerFacePosition', () => {
 
         // On odd sizes the two formulas agree, which is exactly why the bug was
         // invisible during 3×3-only development.
-        for (const cubeSize of [3, 5, 7]) {
+        for (const cubeSize of [3, 5, 7] as const) {
             expect(centerFacePosition(cubeSize), `size ${cubeSize}`).toBe(
                 Math.floor((cubeSize * cubeSize) / 2)
             );

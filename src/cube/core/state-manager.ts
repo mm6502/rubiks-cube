@@ -3,7 +3,16 @@ import { Map as IMap } from 'immutable';
 import { CubeInvariants, getCubeInvariants } from '@/cube/core/cube-invariants';
 import { CubieManager } from '@/cube/core/cubie-manager';
 import { MoveEngine, getMoveDefinition } from '@/cube/core/move-engine';
-import { Color, CubeState, Cubie, CubieId, CubieType, Face, PositionKey } from '@/cube/types';
+import {
+    Color,
+    CubeSize,
+    CubeState,
+    Cubie,
+    CubieId,
+    CubieType,
+    Face,
+    PositionKey,
+} from '@/cube/types';
 import type { MoveDefinition } from '@/cube/types/move';
 import { MoveResult } from '@/cube/types/move';
 import { getPositionKey } from '@/cube/utils/coordinates';
@@ -29,7 +38,7 @@ import { logger } from '@/diagnostics/logger';
  * **Read-only access:** Other components access state via IReadOnlyCubeModel interface.
  */
 export class StateManager {
-    private cubeSize: number;
+    private cubeSize: CubeSize;
     private invariants: CubeInvariants;
     private moveEngine: MoveEngine;
     private originalState: CubeState;
@@ -37,7 +46,7 @@ export class StateManager {
 
     // We derive cubie IDs from positions using createCubieId("XX_YY_ZZ")
 
-    constructor(cubeSize: number) {
+    constructor(cubeSize: CubeSize) {
         this.cubeSize = cubeSize;
         this.invariants = getCubeInvariants(this.cubeSize);
 

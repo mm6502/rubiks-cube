@@ -7,7 +7,7 @@ import { isLinked, setLinked } from './linked-rotations';
 import type { BasicTouchHandler } from './touch-handler';
 import type { BasicViewInternalData } from './types';
 
-export interface BasicViewCommandContext {
+interface BasicViewCommandContext {
     readonly state: BasicViewInternalData;
     readonly touchHandler: BasicTouchHandler | null;
     getViewType(): string;

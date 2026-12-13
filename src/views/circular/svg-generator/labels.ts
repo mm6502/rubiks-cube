@@ -1,4 +1,4 @@
-import { Axis } from '@/cube/types';
+import { Axis, CubeSize } from '@/cube/types';
 import { axisLayerToMoveBase } from '@/interaction/move-inference';
 import { isAxisLayerReversedFromCanonical } from '@/views/circular/touch-handler-geometry';
 
@@ -11,7 +11,7 @@ import { isAxisLayerReversedFromCanonical } from '@/views/circular/touch-handler
  * with the move the same ring actually performs.
  */
 
-export interface LabelContent {
+interface LabelContent {
     /** Base move notation, e.g. `B`, `S`, `R`. */
     base: string;
     /** Glyph indicating rotation direction: `↻` clockwise, `↺` counter-clockwise. */
@@ -30,7 +30,7 @@ export interface LabelContent {
  * the axis/layer parity rule the drag handler already uses, which is why the
  * reused helper takes `cubeSize` — the "canonical" direction is size-dependent.
  */
-export function labelContent(axis: Axis, layerIndex: number, cubeSize: number): LabelContent {
+export function labelContent(axis: Axis, layerIndex: number, cubeSize: CubeSize): LabelContent {
     const base = axisLayerToMoveBase(axis, layerIndex, cubeSize);
 
     // The ring's canonical clockwise move is reversed relative to the axis's
@@ -54,7 +54,7 @@ function buildTitle(
     layerIndex: number,
     base: string,
     isClockwise: boolean,
-    cubeSize: number
+    cubeSize: CubeSize
 ): string {
     const direction = isClockwise ? 'clockwise' : 'counter-clockwise';
     const follows = isMiddleLayer(layerIndex, cubeSize) ? sliceFollowsFace(axis) : undefined;
@@ -63,7 +63,7 @@ function buildTitle(
 }
 
 /** A layer is a slice only when it is neither of the axis's two extremes. */
-function isMiddleLayer(layerIndex: number, cubeSize: number): boolean {
+function isMiddleLayer(layerIndex: number, cubeSize: CubeSize): boolean {
     const last = cubeSize - 1;
     if (last <= 1) return false;
     return layerIndex !== 0 && layerIndex !== last;

@@ -1,4 +1,4 @@
-import { Axis, Face } from '@/cube/types';
+import { Axis, CubeSize, Face } from '@/cube/types';
 import type { CubeState } from '@/cube/types';
 import { LayoutMode } from '@/cube/types/view';
 import type {
@@ -31,7 +31,7 @@ export type CircularTouchHandlerOptions = {
     /** All axis circles (concentric rings) present in the SVG. */
     axisCircles: AxisCircle[];
     /** Returns the current cube size (e.g. 3 for a 3×3×3). */
-    getCubeSize: () => number;
+    getCubeSize: () => CubeSize;
     /** Returns the current immutable cube state, if available. */
     getCubeState?: () => CubeState;
     /** Callback invoked when a sticker is selected (tap). Never called to clear. */
@@ -97,7 +97,7 @@ export type InteractionStart =
  * resolve the intended move from the drag direction without re-computing
  * the face basis on every pointer-move.
  */
-export type PendingStickerCross = {
+type PendingStickerCross = {
     /** Screen-space basis (upDir / rightDir) at the touch point. */
     basis: FaceScreenBasis;
     /** Move notation when the user drags in the "up" direction. */
@@ -169,7 +169,7 @@ export type TouchHandlerState = {
     /** Parsed axis circle metadata (one entry per concentric ring per axis). */
     readonly axisCircles: AxisCircle[];
     /** Returns the current cube dimension (e.g. 3 for a 3×3×3). */
-    readonly getCubeSize: () => number;
+    readonly getCubeSize: () => CubeSize;
     /** Returns the current immutable cube state for sticker resolution. */
     readonly getCubeState: CircularTouchHandlerOptions['getCubeState'];
     /** Callback invoked when a sticker is selected via tap. Never called to clear. */

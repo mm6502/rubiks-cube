@@ -1,5 +1,5 @@
 import { createUndoRedoCommands } from '@/cube/commands/undo-redo';
-import { ReadOnlyCubeModel } from '@/cube/types';
+import { CubeSize, ReadOnlyCubeModel } from '@/cube/types';
 import { Axis } from '@/cube/types/common';
 import { getEventBus } from '@/event-bus-accessor';
 import { SliceBase, resolveSliceTarget } from '@/interaction/slice-target';
@@ -74,7 +74,7 @@ function createSliceCommands(
     base: SliceBase,
     axis: Axis,
     family: SliceFamilyDescription,
-    getCubeSize: () => number,
+    getCubeSize: () => CubeSize,
     options?: CommandGenerationOptions
 ): Command[] {
     const resolve = () => resolveSliceTarget(base, axis, getCubeSize(), options);

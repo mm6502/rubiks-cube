@@ -11,7 +11,7 @@
  * The algorithm mirrors `getAdjacentSticker` from BasicView's navigation but
  * uses `FACE_BASIS` instead of view-camera vectors, making it view-agnostic.
  */
-import { CubeState, Face, StickerId, Vector3 } from '@/cube/types';
+import { CubeSize, CubeState, Face, StickerId, Vector3 } from '@/cube/types';
 import { NavDirection } from '@/types';
 
 import { FACE_BASIS } from './face-utils';
@@ -20,7 +20,7 @@ import { CubeStateUtils } from './state-conversion';
 /**
  * Returns the face whose outer layer the out-of-range coordinate belongs to.
  */
-function getTransitionFace(tx: number, ty: number, tz: number, cubeSize: number): Face {
+function getTransitionFace(tx: number, ty: number, tz: number, cubeSize: CubeSize): Face {
     if (tx < 0) return Face.L;
     if (tx >= cubeSize) return Face.R;
     if (ty < 0) return Face.D;

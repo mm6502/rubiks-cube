@@ -1,4 +1,4 @@
-import { Face } from '@/cube/types';
+import { CubeSize, Face } from '@/cube/types';
 import type { CubeState, StickerId } from '@/cube/types';
 import { dot2, normalize2 } from '@/cube/utils/math';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
@@ -21,7 +21,7 @@ import type { StickerHit } from './touch-handler-types';
 export function resolveStickerHit(
     stickerId: string | undefined,
     getCubeState: (() => CubeState) | undefined,
-    getCubeSize: () => number
+    getCubeSize: () => CubeSize
 ): StickerHit | undefined {
     if (!stickerId || !getCubeState) {
         return undefined;
@@ -207,7 +207,7 @@ export function findNearestStickerOnFace(
     face: Face,
     startSvg: Point2D,
     getCubeState: (() => CubeState) | undefined,
-    getCubeSize: () => number
+    getCubeSize: () => CubeSize
 ): StickerHit | undefined {
     const stickerElements = svgRoot.querySelectorAll<SVGCircleElement>('circle[data-sticker-id]');
     let bestSticker: StickerHit | undefined;

@@ -30,7 +30,7 @@ import { Application } from '@/application';
 import { CubeController } from '@/cube-controller';
 import { getCubeInvariants } from '@/cube/core/cube-invariants';
 import { parseStringMove } from '@/cube/core/move-parser';
-import { Axis, Face, SUPPORTED_SIZES, type Vector3 } from '@/cube/types';
+import { Axis, CubeSize, Face, SUPPORTED_SIZES, type Vector3 } from '@/cube/types';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
 import { facePositionTo3D } from '@/cube/utils/sticker-position';
 import { EventName, type MoveRequestedEvent } from '@/types';
@@ -63,7 +63,7 @@ function disposeLiveFixture(): void {
     liveFixture = null;
 }
 
-function createFixture(cubeSize: number): Fixture {
+function createFixture(cubeSize: CubeSize): Fixture {
     disposeLiveFixture();
 
     const container = document.createElement('div');
@@ -170,7 +170,7 @@ const AXIS_VECTOR: Record<string, Vector3> = {
  * the `2'` spelling into that entry with a negated angle. Looking the notation up
  * directly would report a valid `E2'` as undefined.
  */
-function rotationOfNotation(notation: string, cubeSize: number): M3 | undefined {
+function rotationOfNotation(notation: string, cubeSize: CubeSize): M3 | undefined {
     let definition;
     try {
         definition = parseStringMove(notation, cubeSize)[0];
@@ -248,7 +248,7 @@ function expectSliceTurnsLikeViewRotation(
     rotate: (view: BasicView) => void,
     key: string,
     label: string,
-    cubeSize = 3
+    cubeSize: CubeSize = 3
 ): void {
     const pressed = createFixture(cubeSize);
     let notation: string | undefined;

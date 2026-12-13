@@ -1,4 +1,4 @@
-import { Axis, Face } from '@/cube/types';
+import { Axis, CubeSize, Face } from '@/cube/types';
 import { facePositionTo3D } from '@/cube/utils/sticker-position';
 
 import { generate, loadParameters, resolveParameters } from './svg-generator/generate';
@@ -33,7 +33,7 @@ interface ExpectedGhost {
 }
 
 /** Faces a cubie at this 3D position carries a sticker on. */
-function facesAt(position: { x: number; y: number; z: number }, cubeSize: number): Face[] {
+function facesAt(position: { x: number; y: number; z: number }, cubeSize: CubeSize): Face[] {
     const last = cubeSize - 1;
     const faces: Face[] = [];
     if (position.z === 0) faces.push(Face.F);
@@ -49,7 +49,7 @@ function facesAt(position: { x: number; y: number; z: number }, cubeSize: number
 function stickerIdOn(
     face: Face,
     position: { x: number; y: number; z: number },
-    cubeSize: number
+    cubeSize: CubeSize
 ): string {
     const last = cubeSize - 1;
     const { x, y, z } = position;
@@ -89,7 +89,7 @@ const RING_AXES: Record<Face, Axis[]> = {
 };
 
 /** Independently derived ghost set for a size. */
-function expectedGhosts(cubeSize: number): ExpectedGhost[] {
+function expectedGhosts(cubeSize: CubeSize): ExpectedGhost[] {
     const expected: ExpectedGhost[] = [];
     const last = cubeSize - 1;
 

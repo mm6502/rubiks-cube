@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Application } from '@/application';
 import { CubeController } from '@/cube-controller';
-import { Face, QuarterTurn, SUPPORTED_SIZES } from '@/cube/types';
+import { CubeSize, Face, QuarterTurn, SUPPORTED_SIZES } from '@/cube/types';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
 import { centerFacePosition } from '@/cube/utils/sticker-position';
 import { type LogEntry, LogLevel, logger } from '@/diagnostics/logger';
@@ -232,7 +232,7 @@ describe('BasicView core API', () => {
 // view opened with nothing selected — and at 4×4+ with an off-center sticker.
 // These tests pin the size-correct behavior for every supported size.
 describe('BasicView default selection', () => {
-    const createView = (viewType: string, cubeSize: number) => {
+    const createView = (viewType: string, cubeSize: CubeSize) => {
         const model = new CubeController(cubeSize);
         const container = document.createElement('div');
         const view = new BasicView({ viewType });
@@ -271,7 +271,7 @@ describe('BasicView default selection', () => {
         expect(back.view.getSelectedSticker()).toBe(expectedBack?.id);
     });
 
-    it.each([2, 4, 6])('back variant selects a B-face sticker at size %i', cubeSize => {
+    it.each([2, 4, 6] as const)('back variant selects a B-face sticker at size %i', cubeSize => {
         const { view, model } = createView('basic-back', cubeSize);
         const selectedId = view.getSelectedSticker();
 
@@ -361,7 +361,7 @@ describe('BasicView resize settles in-flight animation', () => {
      * Returns the view it built — the caller must assert against *that* view, not the
      * `beforeEach` one, or the assertions pass vacuously.
      */
-    function startRealMove(size: number = 3): {
+    function startRealMove(size: CubeSize = 3): {
         view: BasicView;
         model: CubeController;
         pivot: HTMLElement;

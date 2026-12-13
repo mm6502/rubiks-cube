@@ -777,7 +777,7 @@ describe('BasicView selection survives view rotation', () => {
         expect(view.getSelectedSticker()).toBeUndefined();
     });
 
-    it.each([2, 3, 4, 5, 6, 7])('keeps the selection visible at size %i', cubeSize => {
+    it.each(SUPPORTED_SIZES)('keeps the selection visible at size %i', cubeSize => {
         // The invariant is asserted at every supported size rather than one
         // representative size, because the cell geometry differs per size.
         const sizeModel = new CubeController(cubeSize);

@@ -1,3 +1,5 @@
+import { CubeSize, isSupportedSize } from '@/cube/types';
+
 import { availableSizes, buildSvg, loadParameters } from './svg-generator/generate';
 
 /**
@@ -50,13 +52,16 @@ const sizeAssets = import.meta.glob<string>('./view-*.svg', {
  * file's own `data-cube-size` is authoritative for geometry, and the name only
  * says which size the loader should serve it for.
  */
-function buildRegistry(): Map<number, string> {
-    const registry = new Map<number, string>();
+function buildRegistry(): Map<CubeSize, string> {
+    const registry = new Map<CubeSize, string>();
 
     for (const [path, markup] of Object.entries(sizeAssets)) {
         const match = /view-(\d+)\.svg$/.exec(path);
         if (!match) continue;
-        registry.set(Number(match[1]), markup);
+        // Filename-derived size: guard at this boundary before trusting it.
+        const size = Number(match[1]);
+        if (!isSupportedSize(size)) continue;
+        registry.set(size, markup);
     }
 
     return registry;
@@ -72,11 +77,11 @@ const registry = buildRegistry();
  * would defeat the point of not shipping the markup. Populated lazily so a
  * session that only ever shows 3x3 only ever builds 3x3.
  */
-const generated = new Map<number, string>();
+const generated = new Map<CubeSize, string>();
 
 /** Sizes the loader can serve, ascending. */
-export function loadedSizes(): number[] {
-    const sizes = new Set<number>(registry.keys());
+export function loadedSizes(): CubeSize[] {
+    const sizes = new Set<CubeSize>(registry.keys());
     for (const size of availableSizes(loadParameters())) sizes.add(size);
     return [...sizes].sort((a, b) => a - b);
 }
@@ -90,6 +95,11 @@ export function loadedSizes(): number[] {
  * all — a size that is merely ungenerated still resolves.
  */
 export function svgMarkupForSize(cubeSize: number): string | undefined {
+    // Callers may pass any number (e.g. a size parsed from a filename or a
+    // test probing an unsupported value); unsupported sizes simply have no
+    // parameters and resolve to `undefined`.
+    if (!isSupportedSize(cubeSize)) return undefined;
+
     const committed = registry.get(cubeSize);
     if (committed !== undefined) return committed;
 
@@ -104,7 +114,7 @@ export function svgMarkupForSize(cubeSize: number): string | undefined {
 }
 
 /** Whether a size has a parameter set, i.e. whether it can be built at all. */
-function hasParameters(cubeSize: number): boolean {
+function hasParameters(cubeSize: CubeSize): boolean {
     return availableSizes(loadParameters()).includes(cubeSize);
 }
 
@@ -120,12 +130,12 @@ export function supportsSize(cubeSize: number): boolean {
  * deciding whether committing an asset is worth it, and for tests that need to
  * know which path a size took.
  */
-export function sizesGeneratedOnDemand(): number[] {
+export function sizesGeneratedOnDemand(): CubeSize[] {
     return loadedSizes().filter(size => !registry.has(size));
 }
 
 /** Guard against a registry that somehow lost an axis circle set. */
-export function assertLoadable(cubeSize: number): string {
+export function assertLoadable(cubeSize: CubeSize): string {
     const markup = svgMarkupForSize(cubeSize);
     if (!markup) {
         throw new Error(

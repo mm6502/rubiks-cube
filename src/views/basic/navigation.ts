@@ -1,5 +1,13 @@
 import { Application } from '@/application';
-import { CubeState, Face, ReadonlyCubie, Sticker, StickerId, Vector3 } from '@/cube/types';
+import {
+    CubeSize,
+    CubeState,
+    Face,
+    ReadonlyCubie,
+    Sticker,
+    StickerId,
+    Vector3,
+} from '@/cube/types';
 import { FACE_BASIS } from '@/cube/utils/face-utils';
 import { dot3, negate3 } from '@/cube/utils/math';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
@@ -53,7 +61,7 @@ import type { BasicViewInternalData } from './types';
  *   tz < 0             → Face.F  (front face, nearest to camera)
  *   tz >= cubeSize     → Face.B  (back face, furthest from camera)
  */
-function getTransitionFace(tx: number, ty: number, tz: number, cubeSize: number): Face {
+function getTransitionFace(tx: number, ty: number, tz: number, cubeSize: CubeSize): Face {
     if (tx < 0) return Face.L;
     if (tx >= cubeSize) return Face.R;
     if (ty < 0) return Face.D;

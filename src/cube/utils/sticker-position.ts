@@ -1,4 +1,4 @@
-import { Axis, Face, Position3D, QuarterTurn } from '@/cube/types';
+import { Axis, CubeSize, Face, Position3D, QuarterTurn } from '@/cube/types';
 
 /**
  * Utility functions for calculating sticker positions and faces
@@ -12,7 +12,7 @@ import { Axis, Face, Position3D, QuarterTurn } from '@/cube/types';
  * @param cubeSize The size of the cube
  * @returns The 3D position corresponding to this face position
  */
-export function facePositionTo3D(facePosition: number, face: Face, cubeSize: number): Position3D {
+export function facePositionTo3D(facePosition: number, face: Face, cubeSize: CubeSize): Position3D {
     const maxIndex = cubeSize - 1;
     const row = Math.floor(facePosition / cubeSize);
     const col = facePosition % cubeSize;
@@ -46,7 +46,7 @@ export function facePositionTo3D(facePosition: number, face: Face, cubeSize: num
 export function calculateStickerPositionOnFace(
     position: Position3D,
     currentFace: Face,
-    cubeSize: number
+    cubeSize: CubeSize
 ): number {
     const pos = position;
     const maxIndex = cubeSize - 1;
@@ -110,7 +110,7 @@ export function calculateStickerPositionOnFace(
  * @param cubeSize The size of the cube (edge length)
  * @returns The face position (0 to n²-1) of the center cell on any face
  */
-export function centerFacePosition(cubeSize: number): number {
+export function centerFacePosition(cubeSize: CubeSize): number {
     const centerIndex = Math.floor((cubeSize - 1) / 2);
     return centerIndex * cubeSize + centerIndex;
 }

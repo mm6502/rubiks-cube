@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { getCubeInvariants } from '@/cube/core/cube-invariants';
 import { StateManager } from '@/cube/core/state-manager';
-import { Axis, Face } from '@/cube/types';
+import { Axis, Face, SUPPORTED_SIZES } from '@/cube/types';
 import { getAxisComponent } from '@/cube/utils/math';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
 import { facePositionTo3D } from '@/cube/utils/sticker-position';
@@ -32,7 +32,7 @@ describe('stickerLayerOnAxis', () => {
     });
 
     it('agrees with facePositionTo3D for every sticker of every supported size', () => {
-        for (let cubeSize = 2; cubeSize <= 7; cubeSize++) {
+        for (const cubeSize of SUPPORTED_SIZES) {
             for (const face of Object.values(Face)) {
                 for (let position = 0; position < cubeSize * cubeSize; position++) {
                     const expected = facePositionTo3D(position, face, cubeSize);
@@ -113,7 +113,8 @@ describe('resolveSliceTarget', () => {
         });
 
         it('maps the layer index to the notation the engine registers', () => {
-            for (let cubeSize = 4; cubeSize <= 7; cubeSize++) {
+            for (const cubeSize of SUPPORTED_SIZES) {
+                if (cubeSize < 4) continue;
                 const invariants = getCubeInvariants(cubeSize);
                 for (const base of ['M', 'E', 'S'] as const) {
                     for (let layer = 1; layer <= cubeSize - 2; layer++) {
@@ -142,7 +143,8 @@ describe('resolveSliceTarget', () => {
         });
 
         it('treats the two outermost layers as faces, not slices, at every size', () => {
-            for (let cubeSize = 4; cubeSize <= 7; cubeSize++) {
+            for (const cubeSize of SUPPORTED_SIZES) {
+                if (cubeSize < 4) continue;
                 for (const layer of [0, cubeSize - 1]) {
                     expect(
                         resolveSliceTarget('M', Axis.X, cubeSize, {

@@ -19,6 +19,7 @@
  *   npx tsx scripts/circular-layout/analyse-ghost-enclosure.ts            # coarse
  *   npx tsx scripts/circular-layout/analyse-ghost-enclosure.ts --refine   # finer
  */
+import type { CubeSize } from '@/cube/types';
 import { resolveParameters } from '@/views/circular/svg-generator/generate';
 import type { ParametersFile } from '@/views/circular/svg-generator/generate';
 import {
@@ -34,7 +35,7 @@ const HALO_FLOOR = 0.1; // a hairline: ghosts should sit just inside, not on, th
 const GHOST_OFFSET = 1;
 
 /** Ring geometry per size, matching the renderer's proposal table. */
-const RING: Record<number, { d: number; rMin: number; step: number; aspect: number }> = {
+const RING: Partial<Record<CubeSize, { d: number; rMin: number; step: number; aspect: number }>> = {
     3: { d: 100, rMin: 70, step: 15, aspect: 1.0177 },
     4: { d: 113.619, rMin: 79.533, step: 15, aspect: 1.05 },
     5: { d: 141.163, rMin: 98.814, step: 15, aspect: 1.0 },
@@ -43,13 +44,14 @@ const RING: Record<number, { d: number; rMin: number; step: number; aspect: numb
 };
 
 function paramsFor(
-    size: number,
+    size: CubeSize,
     margin: number,
     oN: number,
     oF: number,
     rMinOverride?: number
 ): CircularSvgParameters {
     const b = RING[size];
+    if (!b) throw new Error(`No ring geometry for N=${size}`);
     const rMin = rMinOverride ?? b.rMin;
     const file: ParametersFile = {
         defaults: {
@@ -109,7 +111,7 @@ function gap(a: Ell, b: Ell, samples = 2048): number {
  * Worst clearance between a circle's edge and an ellipse's boundary, over every
  * sticker AND ghost that should sit inside it. Negative means it pokes out.
  */
-function enclosure(size: number, p: CircularSvgParameters): { halo: number; which: string } {
+function enclosure(size: CubeSize, p: CircularSvgParameters): { halo: number; which: string } {
     const ghosts = allGhosts(size, p, { radiusOffset: GHOST_OFFSET });
 
     // Group ghosts by the face whose ellipse must contain them: a ghost is drawn
@@ -158,7 +160,7 @@ function enclosure(size: number, p: CircularSvgParameters): { halo: number; whic
 
 /** Worst ellipse-to-ellipse gap, and how many pairs intersect. */
 function overlaps(
-    size: number,
+    size: CubeSize,
     p: CircularSvgParameters
 ): { worst: number; arg: string; pairs: number } {
     const cells = ALL_FACES.map(f => {
@@ -187,7 +189,7 @@ function overlaps(
 
 /** Smallest margin that encloses every circle at this offset pair. */
 function enclosingMargin(
-    size: number,
+    size: CubeSize,
     oN: number,
     oF: number,
     rMinOverride?: number
@@ -202,7 +204,7 @@ function enclosingMargin(
 }
 
 interface Result {
-    size: number;
+    size: CubeSize;
     margin: number;
     oN: number;
     oF: number;
@@ -228,7 +230,7 @@ console.log(
  * enclose the ghosts without overlap.
  */
 function searchSize(
-    size: number,
+    size: CubeSize,
     rMinValues: number[],
     offsetStep: number,
     offsetLo: number,
@@ -296,11 +298,12 @@ function searchSize(
 
 const results: Result[] = [];
 
-for (const size of [3, 4, 5, 6, 7]) {
+for (const size of [3, 4, 5, 6, 7] as const) {
     // Base r_min first; larger values only if the base cannot do it. This is the
     // knob that opens inter-cluster room, and it costs sticker clearance, so it
     // is a last resort rather than the default.
-    const baseRMin = RING[size].rMin;
+    const baseRMin = RING[size]?.rMin;
+    if (baseRMin === undefined) continue;
     const candidates = [
         baseRMin,
         Math.round(baseRMin * 1.1 * 10) / 10,

@@ -1,3 +1,5 @@
+import { CubeSize, isSupportedSize } from '@/cube/types';
+
 import { emitSvg } from './emit';
 import { CircularSvgParameters, FittedParameters } from './geometry';
 import { GhostSpec, allGhosts, emitGhosts } from './ghosts';
@@ -47,7 +49,7 @@ export function loadParameters(): ParametersFile {
  * under a different name.
  */
 export function resolveParameters(
-    cubeSize: number,
+    cubeSize: CubeSize,
     file: ParametersFile = PARAMETERS
 ): CircularSvgParameters & { ghostRadiusOffset: number } {
     const override = file.sizes[String(cubeSize)];
@@ -89,8 +91,8 @@ export function resolveParameters(
     };
 }
 
-export interface GenerationResult {
-    cubeSize: number;
+interface GenerationResult {
+    cubeSize: CubeSize;
     svg: string;
     ghosts: GhostSpec[];
     issues: ValidationIssue[];
@@ -117,7 +119,7 @@ export interface GenerationResult {
  *
  * Throws if the size has no parameter set — see `resolveParameters`.
  */
-export function buildSvg(cubeSize: number, file: ParametersFile = PARAMETERS): string {
+export function buildSvg(cubeSize: CubeSize, file: ParametersFile = PARAMETERS): string {
     return build(cubeSize, file).svg;
 }
 
@@ -128,7 +130,7 @@ export function buildSvg(cubeSize: number, file: ParametersFile = PARAMETERS): s
  * produce byte-identical markup because they run this same function once.
  */
 function build(
-    cubeSize: number,
+    cubeSize: CubeSize,
     file: ParametersFile
 ): { svg: string; ghosts: GhostSpec[]; params: FittedParameters } {
     const resolved = resolveParameters(cubeSize, file);
@@ -171,15 +173,17 @@ function build(
  * an empty issue list can never leave a partial or non-conforming asset behind.
  * Use this for anything that lands on disk; use `buildSvg` for runtime rendering.
  */
-export function generate(cubeSize: number, file: ParametersFile = PARAMETERS): GenerationResult {
+export function generate(cubeSize: CubeSize, file: ParametersFile = PARAMETERS): GenerationResult {
     const { svg, ghosts, params } = build(cubeSize, file);
     return { cubeSize, svg, ghosts, params, issues: validate({ cubeSize, params, svg, ghosts }) };
 }
 
 /** Sizes with a parameter set, ascending. */
-export function availableSizes(file: ParametersFile = PARAMETERS): number[] {
+export function availableSizes(file: ParametersFile = PARAMETERS): CubeSize[] {
+    // JSON keys are untrusted strings: guard at this boundary before trusting them.
     return Object.keys(file.sizes)
         .map(Number)
+        .filter(isSupportedSize)
         .sort((a, b) => a - b);
 }
 

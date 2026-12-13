@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { SUPPORTED_SIZES, isSupportedSize } from '@/cube/types';
 import { LogLevel, logger } from '@/diagnostics/logger';
 import {
     createView,
@@ -84,14 +85,18 @@ describe('ViewRegistry', () => {
         // parameters.json. So support is defined by loader capability, not by whether a file
         // was committed.
         for (const size of loadedSizes()) {
+            // loadedSizes() reports plain numbers; the registry only accepts
+            // supported sizes, so narrow through the shared runtime guard.
+            if (!isSupportedSize(size)) continue;
             expect(viewSupportsSize('circular', size)).toBe(true);
         }
-        expect(viewSupportsSize('circular', 99)).toBe(false);
+        // 99 is not a supported size, so no view can support it.
+        expect(isSupportedSize(99)).toBe(false);
     });
 
     it('basic, flat, and moves support all sizes 2-7', () => {
         for (const viewType of ['basic-front', 'basic-back', 'flat', 'moves']) {
-            for (const size of [2, 3, 4, 5, 6, 7]) {
+            for (const size of SUPPORTED_SIZES) {
                 expect(viewSupportsSize(viewType, size)).toBe(true);
             }
         }

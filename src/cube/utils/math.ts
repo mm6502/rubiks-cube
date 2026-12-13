@@ -1,4 +1,4 @@
-import { Axis, Position3D, QuarterTurn, Vector2, Vector3 } from '@/cube/types';
+import { Axis, CubeSize, Position3D, QuarterTurn, Vector2, Vector3 } from '@/cube/types';
 
 /**
  * Numerical epsilon used for approximate equality checks to be tolerant of
@@ -137,7 +137,7 @@ export function getAxisComponent(vector: Vector3, axis: Axis): number {
  * Convert integer cube-space position to centered coordinates with origin at
  * the geometric cube center.
  */
-export function toCentered(position: Position3D, cubeSize: number): Vector3 {
+export function toCentered(position: Position3D, cubeSize: CubeSize): Vector3 {
     const center = (cubeSize - 1) / 2;
     return {
         x: position.x - center,
@@ -150,7 +150,7 @@ export function toCentered(position: Position3D, cubeSize: number): Vector3 {
  * Convert centered coordinates back to integer cube-space coordinates. This
  * uses rounding that tolerates small floating point errors near integers.
  */
-export function toActual(centered: Vector3, cubeSize: number): Position3D {
+export function toActual(centered: Vector3, cubeSize: CubeSize): Position3D {
     const center = (cubeSize - 1) / 2;
     return {
         x: roundToNearest(centered.x + center),

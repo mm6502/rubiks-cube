@@ -1,6 +1,7 @@
 import { Map as IMap } from 'immutable';
 
 import {
+    CubeSize,
     CubeState,
     Cubie,
     CubieId,
@@ -20,7 +21,11 @@ import { calculateStickerPositionOnFace } from '@/cube/utils/sticker-position';
 import { getPositionKey } from './coordinates';
 
 // Type for functions that map a 3D sticker position to a face-relative index
-export type StickerPositionMapper = (position: Position3D, face: Face, cubeSize: number) => number;
+export type StickerPositionMapper = (
+    position: Position3D,
+    face: Face,
+    cubeSize: CubeSize
+) => number;
 
 /**
  * Builds a grid mapping of stickers for each face using the provided mapper function.

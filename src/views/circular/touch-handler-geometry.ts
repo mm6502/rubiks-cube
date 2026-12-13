@@ -1,4 +1,4 @@
-import { Axis, Face } from '@/cube/types';
+import { Axis, CubeSize, Face } from '@/cube/types';
 import { distance2, dot2, negate2, normalize2 } from '@/cube/utils/math';
 import {
     axisLayerToNotation,
@@ -111,7 +111,7 @@ export function parseAxisCircleKey(key: string): { axis: Axis; layer: number } |
 export function isAxisLayerReversedFromCanonical(
     axis: Axis,
     layerIndex: number,
-    cubeSize: number
+    cubeSize: CubeSize
 ): boolean {
     if (axis === Axis.Z) {
         return layerIndex === cubeSize - 1;

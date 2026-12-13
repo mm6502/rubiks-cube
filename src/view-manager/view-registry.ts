@@ -1,5 +1,5 @@
 // View Registry - Discovers and registers views at build time
-import { CubeView, SUPPORTED_SIZES } from '@/cube/types';
+import { CubeSize, CubeView, SUPPORTED_SIZES } from '@/cube/types';
 import { logger } from '@/diagnostics/logger';
 
 /**
@@ -25,7 +25,7 @@ export interface ViewVariant {
 /**
  * Sizes every view supports by default unless a factory declares otherwise.
  */
-const DEFAULT_SUPPORTED_SIZES: readonly number[] = SUPPORTED_SIZES;
+const DEFAULT_SUPPORTED_SIZES: readonly CubeSize[] = SUPPORTED_SIZES;
 
 /**
  * Factory interface for creating cube view instances
@@ -61,7 +61,7 @@ export interface ViewFactory {
      * Views that omit this are treated as supporting all sizes 2–7.
      * @returns Array of supported cube sizes
      */
-    getSupportedSizes?(): number[];
+    getSupportedSizes?(): CubeSize[];
 
     /**
      * Optional: Gets all variants this factory provides (for multi-variant factories)
@@ -173,7 +173,7 @@ export function getViewTitle(viewType: string): string {
  * @param cubeSize - The cube size to check
  * @returns True when the view supports the size
  */
-export function viewSupportsSize(viewType: string, cubeSize: number): boolean {
+export function viewSupportsSize(viewType: string, cubeSize: CubeSize): boolean {
     const factory = getViewFactory(viewType);
     const supported = factory?.getSupportedSizes?.() ?? DEFAULT_SUPPORTED_SIZES;
     return supported.includes(cubeSize);

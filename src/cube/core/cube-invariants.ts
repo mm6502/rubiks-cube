@@ -1,6 +1,7 @@
 import {
     Axis,
     Color,
+    CubeSize,
     CubieSubType,
     CubieType,
     FACE_COLORS,
@@ -38,7 +39,7 @@ import { logger } from '@/diagnostics/logger';
  */
 export type CubeInvariants = {
     /** Number of cubies along each cube edge */
-    cubeSize: number;
+    cubeSize: CubeSize;
     /** Total number of canonical corner cubies */
     cornerCount: number;
     /** Total number of canonical edge cubies (middle + wing) */
@@ -298,7 +299,7 @@ const CORNER_ORIENTATION_TABLE_3x3: Record<string, number[]> = {
  * @param cubeSize Number of cubies along one cube edge (>= 2)
  * @returns A fully populated CubeInvariants object
  */
-export function createCubeInvariants(cubeSize: number): CubeInvariants {
+export function createCubeInvariants(cubeSize: CubeSize): CubeInvariants {
     if (cubeSize < 2) {
         throw new Error('Cube size must be at least 2');
     }
@@ -355,7 +356,7 @@ const invariantsCache = new Map<number, CubeInvariants>();
  *
  * @param cubeSize Cube size to retrieve invariants for
  */
-export function getCubeInvariants(cubeSize: number): CubeInvariants {
+export function getCubeInvariants(cubeSize: CubeSize): CubeInvariants {
     let cached = invariantsCache.get(cubeSize);
     if (!cached) {
         cached = createCubeInvariants(cubeSize);
@@ -369,7 +370,7 @@ export function getCubeInvariants(cubeSize: number): CubeInvariants {
  * @param cubeSize - Size of the cube (number of cubies along one edge)
  * @returns Array of valid coordinates from 0 to cubeSize - 1
  */
-function generateValidCoords(cubeSize: number): number[] {
+function generateValidCoords(cubeSize: CubeSize): number[] {
     return Array.from({ length: cubeSize }, (_, index) => index);
 }
 
@@ -379,7 +380,7 @@ function generateValidCoords(cubeSize: number): number[] {
  * @param cubeSize - Size of the cube
  * @returns Array of all valid 3D positions on the cube surface
  */
-function generateAllPositions(validCoords: number[], cubeSize: number): Position3D[] {
+function generateAllPositions(validCoords: number[], cubeSize: CubeSize): Position3D[] {
     const positions: Position3D[] = [];
 
     const isOnSurface = (x: number, y: number, z: number): boolean =>
@@ -412,7 +413,7 @@ function generateAllPositions(validCoords: number[], cubeSize: number): Position
  * runs. The returned structure contains per-index metadata useful for move
  * table generation.
  */
-function buildCanonicalData(cubeSize: number, allPositions: Position3D[]): CanonicalData {
+function buildCanonicalData(cubeSize: CubeSize, allPositions: Position3D[]): CanonicalData {
     const center = (cubeSize - 1) / 2;
     const groups: Record<CubieSubType, CubieDescriptor[]> = {
         [CubieSubType.CORNER]: [],
@@ -535,7 +536,7 @@ function buildCanonicalData(cubeSize: number, allPositions: Position3D[]): Canon
  */
 function createDescriptor(
     position: Position3D,
-    cubeSize: number,
+    cubeSize: CubeSize,
     _center: number
 ): CubieDescriptor | null {
     const centered = toCentered(position, cubeSize);
@@ -566,7 +567,7 @@ function createDescriptor(
  * coordinate. Corners preserve a canonical face ordering; edges/centers have
  * one or two stickers accordingly.
  */
-function createStickers(centered: Vector3, cubeSize: number): StickerDescriptor[] {
+function createStickers(centered: Vector3, cubeSize: CubeSize): StickerDescriptor[] {
     const maxCoord = (cubeSize - 1) / 2;
     const stickers: StickerDescriptor[] = [];
 
@@ -721,7 +722,7 @@ const compareAxisValue = compareValues;
  * @param moveDefinitions Array of move definitions to convert into tables
  */
 function generateMoveTables(
-    cubeSize: number,
+    cubeSize: CubeSize,
     data: CanonicalData,
     moveDefinitions: MoveDefinition[]
 ): Map<string, MoveTable> {
@@ -780,7 +781,7 @@ const FACE_TURNS: Readonly<Record<Face, FaceTurnSpec>> = {
  * face moves, wide moves, slice moves, and cube rotations. This also pushes
  * prime (') and double (2) variants for each base definition.
  */
-function buildMoveDefinitions(cubeSize: number): MoveDefinition[] {
+function buildMoveDefinitions(cubeSize: CubeSize): MoveDefinition[] {
     const last = cubeSize - 1;
     const allLayers = Array.from({ length: cubeSize }, (_, index) => index);
 
@@ -939,7 +940,7 @@ function buildMoveDefinitions(cubeSize: number): MoveDefinition[] {
  */
 function buildMoveTableForMove(
     move: MoveDefinition,
-    cubeSize: number,
+    cubeSize: CubeSize,
     data: CanonicalData
 ): MoveTable {
     const cornerOffset = 0;
@@ -1094,7 +1095,7 @@ function buildMoveTableForMove(
 function rotateCubie(
     descriptor: CubieDescriptor,
     move: MoveDefinition,
-    cubeSize: number
+    cubeSize: CubeSize
 ): RotatedState {
     const center = (cubeSize - 1) / 2;
     const coordinate = getAxisComponent(descriptor.centeredPosition, move.axis);
@@ -1128,7 +1129,7 @@ function ensureCubologyInvariants(
     move: MoveDefinition,
     table: MoveTable,
     data: CanonicalData,
-    cubeSize: number
+    cubeSize: CubeSize
 ): void {
     const cornerTwistSum = table.cornerOriDelta.reduce((sum, delta) => {
         const normalized = mod(delta, 3);

@@ -1,12 +1,12 @@
 import { CubeController } from '@/cube-controller';
-import { Axis } from '@/cube/types';
+import { Axis, CubeSize, SUPPORTED_SIZES } from '@/cube/types';
 import { getEventBus } from '@/event-bus-accessor';
 import { CommandGenerationOptions, EventName } from '@/types';
 
 import { getCommands } from './cube-controller.commands';
 
 /** Collect the commands for one slice family, keyed by command id. */
-function sliceCommands(size: number, options?: CommandGenerationOptions) {
+function sliceCommands(size: CubeSize, options?: CommandGenerationOptions) {
     const commands = getCommands(new CubeController(size).getReadOnlyModel(), options);
     return {
         commands,
@@ -32,7 +32,7 @@ describe('controller slice commands (M/E/S)', () => {
 
     describe('command identity', () => {
         it('keeps every slice command id across all sizes', () => {
-            for (const size of [2, 3, 4, 5, 6, 7]) {
+            for (const size of SUPPORTED_SIZES) {
                 const { commands } = sliceCommands(size);
                 for (const id of ALL_SLICE_IDS) {
                     expect(commands.find(c => c.id === id)).toBeDefined();

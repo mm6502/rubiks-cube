@@ -1,7 +1,7 @@
 // Application Layer - Main application initialization and coordination
 import { CubeController } from '@/cube-controller';
 import { StatePersistence } from '@/cube/core/state-persistence';
-import { SUPPORTED_SIZES, isSupportedSize } from '@/cube/types';
+import { CubeSize, SUPPORTED_SIZES, isSupportedSize } from '@/cube/types';
 import { getEventBus } from '@/event-bus-accessor';
 import { EventName } from '@/types';
 import { ViewManager } from '@/view-manager/view-manager';
@@ -19,7 +19,7 @@ import { slugify } from './global';
 export class Application {
     private controller: CubeController;
     private viewManager: ViewManager;
-    private readonly initialSize: number;
+    private readonly initialSize: CubeSize;
     public static get eventBus() {
         return getEventBus();
     }
@@ -34,7 +34,7 @@ export class Application {
     constructor() {
         // Restore the last selected size (default 3×3 on first launch).
         const lastSize = StatePersistence.loadLastSize();
-        this.initialSize = this.isSupportedSize(lastSize) ? lastSize! : 3;
+        this.initialSize = isSupportedSize(lastSize) ? lastSize : 3;
         this.controller = new CubeController(this.initialSize);
         this.viewManager = new ViewManager(this.controller);
     }
@@ -42,15 +42,8 @@ export class Application {
     /**
      * Return the size this application instance was created with.
      */
-    getCurrentSize(): number {
+    getCurrentSize(): CubeSize {
         return this.controller.getCubeSize();
-    }
-
-    /**
-     * True when the given size is one the size selector offers.
-     */
-    private isSupportedSize(size: number | null | undefined): size is number {
-        return isSupportedSize(size);
     }
 
     /**
@@ -183,7 +176,7 @@ export class Application {
      */
     private switchSize(newSize: number): void {
         if (newSize === this.getCurrentSize()) return;
-        if (!this.isSupportedSize(newSize)) return;
+        if (!isSupportedSize(newSize)) return;
 
         logger.log(`Switching cube size to ${newSize}`);
 

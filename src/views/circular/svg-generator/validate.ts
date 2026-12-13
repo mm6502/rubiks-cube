@@ -1,4 +1,4 @@
-import { Axis } from '@/cube/types';
+import { Axis, CubeSize } from '@/cube/types';
 
 import {
     ALL_FACES,
@@ -39,8 +39,8 @@ export interface ValidationIssue {
     message: string;
 }
 
-export interface ValidationInput {
-    cubeSize: number;
+interface ValidationInput {
+    cubeSize: CubeSize;
     /** Geometry plus the canvas it was fitted to — see `FittedParameters`. */
     params: FittedParameters;
     /** Serialised SVG markup. */
@@ -87,7 +87,7 @@ export function validate(input: ValidationInput): ValidationIssue[] {
  * I3 and I4 have no closed form, so they are checked numerically.
  */
 export function validateInvariants(
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: CircularSvgParameters
 ): ValidationIssue[] {
     const issues: ValidationIssue[] = [];
@@ -147,7 +147,7 @@ export function validateInvariants(
 }
 
 /** Smallest distance between any two sticker centres on the same face. */
-export function minimumStickerClearance(cubeSize: number, params: CircularSvgParameters): number {
+export function minimumStickerClearance(cubeSize: CubeSize, params: CircularSvgParameters): number {
     let minimum = Number.POSITIVE_INFINITY;
 
     for (const face of ALL_FACES) {
@@ -171,7 +171,7 @@ export function minimumStickerClearance(cubeSize: number, params: CircularSvgPar
 /** How many axis rings a point resolves to, within the runtime's tolerance. */
 function countRingsAtPoint(
     point: { x: number; y: number },
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: CircularSvgParameters
 ): number {
     const centres = axisCentres(params);
@@ -314,7 +314,7 @@ export function validateConformance(input: ValidationInput): ValidationIssue[] {
  * added later cannot be forgotten.
  */
 function validateCanvas(
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: FittedParameters,
     svg: string
 ): ValidationIssue[] {
@@ -358,7 +358,7 @@ function validateCanvas(
 
 /** Face ellipses must exist, be non-degenerate, and stay inside the viewBox. */
 function validateEllipses(
-    cubeSize: number,
+    cubeSize: CubeSize,
     params: FittedParameters,
     svg: string
 ): ValidationIssue[] {
@@ -468,7 +468,7 @@ function validateGhosts(input: ValidationInput): ValidationIssue[] {
  * Every sticker with two grid edges (a corner) contributes 2 ghosts, one edge
  * contributes 1, and a face centre contributes 0.
  */
-export function countExpectedGhosts(cubeSize: number): number {
+export function countExpectedGhosts(cubeSize: CubeSize): number {
     if (cubeSize < 2) return 0;
 
     const perFace = cubeSize * cubeSize;

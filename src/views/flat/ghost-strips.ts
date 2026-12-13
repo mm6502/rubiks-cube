@@ -1,4 +1,4 @@
-import { Face, FaceEdge } from '@/cube/types';
+import { CubeSize, Face, FaceEdge } from '@/cube/types';
 
 import ghostStyles from './ghost-strips.module.css';
 
@@ -33,7 +33,7 @@ type GhostEdge = Omit<GhostEdgeDefinition, 'sourceEdge' | 'reverseSource'> & {
  * @param cubeSize The size of the cube
  * @returns Array of sticker position indices for this edge
  */
-function getEdgePositions(edgeDir: FaceEdge, cubeSize: number): number[] {
+function getEdgePositions(edgeDir: FaceEdge, cubeSize: CubeSize): number[] {
     const maxIdx = cubeSize - 1;
     switch (edgeDir) {
         case FaceEdge.TOP:
@@ -173,7 +173,7 @@ const GHOST_EDGE_DEFINITIONS: GhostEdgeDefinition[] = [
 /**
  * Compute all 14 ghost edges with source positions for the given cube size.
  */
-function getGhostEdgesForSize(cubeSize: number): GhostEdge[] {
+function getGhostEdgesForSize(cubeSize: CubeSize): GhostEdge[] {
     const edges: GhostEdge[] = [];
 
     for (const def of GHOST_EDGE_DEFINITIONS) {
@@ -209,7 +209,7 @@ export class GhostStrips {
     private ghostElements: HTMLElement[] = [];
     private container: HTMLElement;
     private stickerStyles: Record<string, string>;
-    private currentCubeSize: number = 3; // default size
+    private currentCubeSize: CubeSize = 3; // default size
 
     constructor(container: HTMLElement, stickerStyles: Record<string, string>) {
         this.container = container;
@@ -222,7 +222,7 @@ export class GhostStrips {
      * face boundary using absolute positioning + `top/bottom/left/right: 100%`.
      * @param cubeSize The size of the cube (default 3)
      */
-    create(cubeSize: number = 3): void {
+    create(cubeSize: CubeSize = 3): void {
         this.currentCubeSize = cubeSize;
         this._recreateStrips();
     }
@@ -278,7 +278,7 @@ export class GhostStrips {
      * Call this when the model updates to detect size changes.
      * @param cubeSize The new cube size
      */
-    updateSizeIfNeeded(cubeSize: number): void {
+    updateSizeIfNeeded(cubeSize: CubeSize): void {
         if (cubeSize !== this.currentCubeSize) {
             this.create(cubeSize);
         }

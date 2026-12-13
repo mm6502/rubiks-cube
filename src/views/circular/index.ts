@@ -1,3 +1,4 @@
+import { CubeSize } from '@/cube/types';
 import { ViewFactory } from '@/view-manager/view-registry';
 
 import { CircularCubeView } from './circular-view';
@@ -16,7 +17,7 @@ export const circularViewFactory: ViewFactory = {
         return 'Circular View';
     },
 
-    getSupportedSizes(): number[] {
+    getSupportedSizes(): CubeSize[] {
         // Circular view is SVG-per-N. Supported sizes are derived from what the loader can
         // serve: committed `view-<n>.svg` assets when present, otherwise on-demand generation
         // from `parameters.json`. A size is unsupported only when it has no parameter set.

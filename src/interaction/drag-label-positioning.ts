@@ -5,7 +5,7 @@ import { DRAG_LABEL_Z_INDEX } from '@/interaction/drag-decision-overlay';
 /**
  * Parameters for computing the position of a floating drag-label overlay.
  */
-export interface DragLabelPositionParams {
+interface DragLabelPositionParams {
     /** Current layout mode (floating vs tabbed). */
     layoutMode: LayoutMode;
     /** Pointer client X coordinate (viewport space). */
@@ -23,7 +23,7 @@ export interface DragLabelPositionParams {
 /**
  * Computed position result for a drag-label overlay.
  */
-export interface DragLabelPositionResult {
+interface DragLabelPositionResult {
     /** Computed left offset (px), ready for `style.left`. */
     x: number;
     /** Computed top offset (px), ready for `style.top`. */

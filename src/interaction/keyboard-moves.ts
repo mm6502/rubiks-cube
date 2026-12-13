@@ -7,7 +7,7 @@ import { DragDirection } from './types';
 /**
  * Input parameters for keyboard-based move inference.
  */
-export type KeyboardMoveInput = {
+type KeyboardMoveInput = {
     stickerId: StickerId;
     selectedFace: Face | undefined;
     faceDirectMode: boolean;

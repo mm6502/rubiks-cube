@@ -17,7 +17,7 @@
 // which is how the slow and fast paths are told apart.
 import { Application } from '@/application';
 import { CubeController } from '@/cube-controller';
-import { Face, SUPPORTED_SIZES } from '@/cube/types';
+import { CubeSize, Face, SUPPORTED_SIZES } from '@/cube/types';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
 import { centerFacePosition } from '@/cube/utils/sticker-position';
 import { EventName, MoveExecutedEvent, MoveRequestedEvent } from '@/types';
@@ -47,7 +47,7 @@ interface Harness {
  * Every `animate()` call gets its own resolver, so a test can settle one move at
  * a time (slow input) or let several pile up and settle together (fast input).
  */
-function build(size: number): Harness {
+function build(size: CubeSize): Harness {
     Object.defineProperty(window, 'matchMedia', {
         configurable: true,
         writable: true,

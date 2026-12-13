@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { CubeController } from '@/cube-controller';
-import { CubieType, Face, SUPPORTED_SIZES, StickerId } from '@/cube/types';
+import { CubeSize, CubieType, Face, SUPPORTED_SIZES, StickerId } from '@/cube/types';
 import { facePositionTo3D } from '@/cube/utils/sticker-position';
 
 import { BasicView } from './basic-view';
@@ -26,7 +26,7 @@ type Fixture = {
 };
 
 /** Build a real view so the orientation vectors are the app's own, not hand-built. */
-function createFixture(cubeSize: number): Fixture {
+function createFixture(cubeSize: CubeSize): Fixture {
     const container = document.createElement('div');
     Object.defineProperty(container, 'clientWidth', { value: 600 });
     Object.defineProperty(container, 'clientHeight', { value: 600 });
@@ -76,7 +76,7 @@ function frontFaceStickers(fixture: Fixture): PositionedSticker[] {
     return physicalStickers(fixture.model).filter(s => s.face === front);
 }
 
-const positionOf = (sticker: PositionedSticker, cubeSize: number) =>
+const positionOf = (sticker: PositionedSticker, cubeSize: CubeSize) =>
     facePositionTo3D(sticker.position, sticker.face, cubeSize);
 
 describe('visualCellOf', () => {

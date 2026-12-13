@@ -1,3 +1,5 @@
+import { CubeSize } from '@/cube/types';
+
 import { buildSvg, loadParameters } from './svg-generator/generate';
 import {
     assertLoadable,
@@ -153,9 +155,10 @@ describe('circular view — sizes are buildable on demand', () => {
     });
 
     it('assertLoadable returns markup for every size and throws for none', () => {
-        for (const size of [2, 3, 4, 5, 6, 7]) {
+        for (const size of [2, 3, 4, 5, 6, 7] as const) {
             expect(assertLoadable(size)).toContain(`data-cube-size="${size}"`);
         }
-        expect(() => assertLoadable(99)).toThrow(/no SVG for size 99/);
+        // 99 is not a supported size, so the loader rejects it before lookup.
+        expect(() => assertLoadable(99 as CubeSize)).toThrow(/no SVG for size 99/);
     });
 });

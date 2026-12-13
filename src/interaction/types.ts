@@ -1,4 +1,4 @@
-import { Axis, Face } from '@/cube/types';
+import { Axis, CubeSize, Face } from '@/cube/types';
 import type { Point2D } from '@/types/geometry';
 
 export type { Point2D } from '@/types/geometry';
@@ -101,7 +101,7 @@ export type GestureIntent = {
  */
 export type InteractionContext = {
     /** Edge length of the cube (e.g. 3 for a standard 3×3×3). */
-    cubeSize: number;
+    cubeSize: CubeSize;
     /** The face currently active / selected in this view. */
     selectedFace?: Face;
     /** Visual rotation (degrees) applied to each face in the view, keyed by face. */
@@ -169,7 +169,7 @@ export type MoveInferenceInput = {
     /** Dominant cardinal direction of the drag. */
     direction: DragDirection;
     /** Edge length of the cube (e.g. 3 for a standard 3×3×3). */
-    cubeSize: number;
+    cubeSize: CubeSize;
     /** Drag distance in pixels; may be used for threshold checks. */
     distancePx?: number;
     /**

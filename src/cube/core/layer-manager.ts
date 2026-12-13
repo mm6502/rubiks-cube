@@ -1,4 +1,12 @@
-import { Axis, CubeState, CubieId, CubieType, Position3D, ReadonlyCubie } from '@/cube/types';
+import {
+    Axis,
+    CubeSize,
+    CubeState,
+    CubieId,
+    CubieType,
+    Position3D,
+    ReadonlyCubie,
+} from '@/cube/types';
 import type { MoveDefinition } from '@/cube/types/move';
 
 /**
@@ -78,7 +86,7 @@ export class LayerManager {
      * @param cubeSize Size of the cube.
      * @returns Array of layer indices affected by the move.
      */
-    private static enumerateTargetLayers(move: MoveDefinition, cubeSize: number): number[] {
+    private static enumerateTargetLayers(move: MoveDefinition, cubeSize: CubeSize): number[] {
         if (move.layerIndices.length === 0 || move.layerIndices.length >= cubeSize) {
             return Array.from({ length: cubeSize }, (_, index) => index);
         }

@@ -14,15 +14,15 @@ export const LegalityIssueCode = {
     SLOT_MISMATCH: 'slot_mismatch',
 } as const;
 
-export type LegalityIssueCode = (typeof LegalityIssueCode)[keyof typeof LegalityIssueCode];
+type LegalityIssueCode = (typeof LegalityIssueCode)[keyof typeof LegalityIssueCode];
 
-export type LegalityIssue = {
+type LegalityIssue = {
     code: LegalityIssueCode;
     message: string;
     details?: Record<string, unknown>;
 };
 
-export type StateLegalityReport = {
+type StateLegalityReport = {
     isLegal: boolean;
     issues: LegalityIssue[];
     diagnostics: {

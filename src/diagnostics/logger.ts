@@ -18,7 +18,7 @@ export enum LogLevel {
 }
 
 /** Global log configuration */
-export interface LogConfig {
+interface LogConfig {
     level: LogLevel;
     logTimestamps: boolean;
     colorizeConsole: boolean;
@@ -46,7 +46,7 @@ export interface LogEntry {
 }
 
 /** Listener callback type */
-export type LogListener = (entry: LogEntry) => void;
+type LogListener = (entry: LogEntry) => void;
 
 /** Console colors for debugging */
 const ConsoleColors = {

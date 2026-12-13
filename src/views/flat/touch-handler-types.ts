@@ -1,4 +1,4 @@
-import { Face } from '@/cube/types';
+import { CubeSize, Face } from '@/cube/types';
 import { LayoutMode } from '@/cube/types/view';
 import type { DragDecisionOverlay } from '@/interaction/drag-decision-overlay';
 import { DragStateMachine } from '@/interaction/drag-state-machine';
@@ -13,7 +13,7 @@ export type FlatTouchHandlerOptions = {
     /** CSS module class-name map for flat-view styling. */
     styles: Record<string, string>;
     /** Returns the current cube dimension (e.g. 3 for a 3×3). */
-    getCubeSize: () => number;
+    getCubeSize: () => CubeSize;
     /** Whether the flat layout is rotated 90° (landscape orientation). */
     getIsRotated: () => boolean;
     /** Callback fired when a sticker is tapped/selected. */
@@ -50,7 +50,7 @@ export type FlatTouchHandlerState = {
     /** CSS module class-name map for flat-view styling. */
     readonly styles: Record<string, string>;
     /** Returns the current cube dimension (e.g. 3 for a 3×3). */
-    readonly getCubeSize: () => number;
+    readonly getCubeSize: () => CubeSize;
     /** Whether the flat layout is rotated 90° (landscape orientation). */
     readonly getIsRotated: () => boolean;
     /** Callback fired when a sticker is tapped/selected. */

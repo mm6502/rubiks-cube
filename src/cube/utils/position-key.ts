@@ -1,4 +1,4 @@
-import { Position3D, PositionKey } from '@/cube/types';
+import { CubeSize, Position3D, PositionKey } from '@/cube/types';
 
 /**
  * Check if coordinates are valid for a given cube size.
@@ -7,7 +7,7 @@ import { Position3D, PositionKey } from '@/cube/types';
  * @param cubeSize Size of the cube.
  * @returns True if coordinates are valid.
  */
-export function isValidPosition(position: Position3D, cubeSize: number): boolean {
+export function isValidPosition(position: Position3D, cubeSize: CubeSize): boolean {
     const max = cubeSize - 1;
 
     const withinRange = (value: number) => Number.isInteger(value) && value >= 0 && value <= max;
@@ -21,7 +21,7 @@ export function isValidPosition(position: Position3D, cubeSize: number): boolean
  * @param cubeSize Size of the cube (default: 3).
  * @returns Position key in format "pos_XX_YY_ZZ".
  */
-export function getPositionKey(position: Position3D, cubeSize: number = 3): PositionKey {
+export function getPositionKey(position: Position3D, cubeSize: CubeSize = 3): PositionKey {
     if (isValidPosition(position, cubeSize) !== true) {
         const max = cubeSize - 1;
         throw new Error(`Position must use cube-space coordinates within 0..${max}.`);
