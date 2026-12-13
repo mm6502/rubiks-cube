@@ -54,9 +54,7 @@ function createFixture(cubeSize: CubeSize): Fixture {
 
 /** The sticker at the centre of the given face. */
 function faceCentre(fixture: Fixture, face: Face): StickerId {
-    // CubeController.getCubeSize() is still typed `number` (retyped by a
-    // sibling unit); the fixture only ever holds supported sizes.
-    const size = fixture.model.getCubeSize() as CubeSize;
+    const size = fixture.model.getCubeSize();
     return CubeStateUtils.getStickerAt(
         fixture.model.getCurrentState(),
         face,

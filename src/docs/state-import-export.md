@@ -159,11 +159,13 @@ The serialization preserves:
 - Uses `MoveHistory.deserialize()` for move history parsing
 - Validates format and cube size
 
-**`parseStateString(str: string): { cubeSize: number; faceOrder: string; faceColors: string[]; moveHistory?: MoveHistory } | null`**
+**`parseStateString(str: string): { cubeSize: CubeSize; faceOrder: string; faceColors: string[]; moveHistory?: MoveHistory } | null`**
 
 - Parses a state string into components
 - Extracts optional move history as MoveHistory instance if present
 - Returns parsed data or `null` if invalid
+- Only sizes in `SUPPORTED_SIZES` (2–7) are accepted; strings with any other
+  size (including the previously accepted 8–10) are rejected with `null`
 
 **`validateStateString(stateString: string): boolean`**
 

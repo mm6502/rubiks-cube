@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { SUPPORTED_SIZES, isSupportedSize } from '@/cube/types';
+import { CubeSize, SUPPORTED_SIZES, isSupportedSize } from '@/cube/types';
 import { LogLevel, logger } from '@/diagnostics/logger';
 import {
     createView,
@@ -90,8 +90,10 @@ describe('ViewRegistry', () => {
             if (!isSupportedSize(size)) continue;
             expect(viewSupportsSize('circular', size)).toBe(true);
         }
-        // 99 is not a supported size, so no view can support it.
-        expect(isSupportedSize(99)).toBe(false);
+        // 99 is not a supported size, so no view can support it. The cast
+        // simulates an untrusted value crossing the boundary; the registry
+        // must still reject it at runtime.
+        expect(viewSupportsSize('circular', 99 as CubeSize)).toBe(false);
     });
 
     it('basic, flat, and moves support all sizes 2-7', () => {

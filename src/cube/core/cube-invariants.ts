@@ -348,7 +348,7 @@ export function createCubeInvariants(cubeSize: CubeSize): CubeInvariants {
 /**
  * Cache of CubeInvariants objects keyed by cube size.
  */
-const invariantsCache = new Map<number, CubeInvariants>();
+const invariantsCache = new Map<CubeSize, CubeInvariants>();
 
 /**
  * Get cached invariants for a given cube size.  Creates and caches on first

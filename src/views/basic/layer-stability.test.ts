@@ -180,6 +180,24 @@ describe('layer stability - post-move cubie positions match initial layout', () 
 
         expect(el.style.transform).toBe(expectedTransform(moved.position, 3, faceSize));
     });
+
+    it('unsupported derived size falls back to 3x3 geometry', () => {
+        // 800px / 100px derives 8, which is outside SUPPORTED_SIZES (2-7), so
+        // getCubeSizeFromElement must fall back to the 3x3 default instead of
+        // trusting the DOM-derived value.
+        const faceSize = 800;
+        const cubeElement = buildCubeElement(faceSize, 3);
+        cubeElement.cubieSize = 100; // derived size would be 8 — unsupported
+        const cubie = makeCubie('pos_00_00_00', { x: 0, y: 0, z: 0 });
+        const el = buildCubieElement(cubie, 100, 3, styles, vi.fn());
+        cubeElement.appendChild(el);
+
+        const moved = { ...cubie, position: { x: 0, y: 0, z: 1 } };
+        updateCubiePositions(cubeElement, { after: [moved] });
+
+        // Fallback geometry: cubeSize 3 with the element's own cubieSize (100).
+        expect(el.style.transform).toBe(expectedTransform(moved.position, 3, 800));
+    });
 });
 
 // ---------------------------------------------------------------------------
