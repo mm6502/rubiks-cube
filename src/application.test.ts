@@ -1007,6 +1007,15 @@ describe('Application', () => {
             expect(app.getCurrentSize()).toBe(6);
         });
 
+        it('falls back to 3x3 when the saved size is unsupported', () => {
+            // Arrange
+            (StatePersistence.loadLastSize as any).mockReturnValue(9);
+            const app = new Application();
+
+            // Assert
+            expect(app.getCurrentSize()).toBe(3);
+        });
+
         it('falls back to a solved cube when the restored state is corrupted', () => {
             // Arrange
             (StatePersistence.loadLastSize as any).mockReturnValue(4);
