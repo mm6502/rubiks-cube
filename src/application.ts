@@ -307,12 +307,15 @@ export class Application {
     /** Handle cube state import request. */
     private async importState(): Promise<void> {
         logger.log('Cube state import');
-        const result = await StatePersistence.uploadState();
-        if (!result) {
-            logger.log('Import cancelled or failed');
-            return;
-        }
         try {
+            // uploadState rejects on invalid file content (including
+            // unsupported cube sizes); the catch below surfaces that to the
+            // user instead of exiting silently.
+            const result = await StatePersistence.uploadState();
+            if (!result) {
+                logger.log('Import cancelled');
+                return;
+            }
             // Import the state and move history into the cube controller
             this.controller.importState(result.state, result.moveHistory);
             this.viewManager.updateViews(undefined);

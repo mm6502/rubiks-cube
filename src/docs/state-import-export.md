@@ -213,7 +213,9 @@ The serialization preserves:
 
 - Opens file picker to upload a state file
 - Returns a promise resolving to object with state and optional MoveHistory
-  instance
+  instance, or `null` when the user cancels the file picker
+- Throws when the file content is invalid (including unsupported cube sizes
+  outside SUPPORTED_SIZES), so callers can surface the failure
 - Uses `MoveHistory.deserialize()` to reconstruct move history
 - Accepts `.txt` and `.cube` files
 

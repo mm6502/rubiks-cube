@@ -510,7 +510,10 @@ export class StatePersistence {
 
     /**
      * Upload and import cube state string from a file.
-     * @returns Promise that resolves to object with state and optional move history, or null.
+     * @returns Promise that resolves to the parsed state and optional move
+     * history, `null` when the user cancelled the file picker, or throws when
+     * the file content is invalid (including unsupported cube sizes outside
+     * SUPPORTED_SIZES).
      */
     static async uploadState(): Promise<{ state: CubeState; moveHistory?: MoveHistory } | null> {
         return new Promise(resolve => {
@@ -528,11 +531,12 @@ export class StatePersistence {
                 const text = await file.text();
                 const trimmed = text.trim();
 
-                // Validate the format.
+                // Validate the format. Throw instead of resolving null so the
+                // caller can distinguish "cancelled" (null) from "invalid file"
+                // (throw) and surface the failure to the user.
                 if (!this.validateStateString(trimmed)) {
                     logger.error('Invalid state string format');
-                    resolve(null);
-                    return;
+                    throw new Error('Invalid state string format');
                 }
 
                 // Parse the state string.

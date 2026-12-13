@@ -301,6 +301,10 @@ describe('Application', () => {
         });
 
         describe('importState', () => {
+            beforeEach(() => {
+                vi.restoreAllMocks();
+            });
+
             it('should import state successfully', async () => {
                 // Arrange
                 const uploadSpy = vi.spyOn(StatePersistence, 'uploadState');
@@ -329,12 +333,38 @@ describe('Application', () => {
                 // Arrange
                 const uploadSpy = vi.spyOn(StatePersistence, 'uploadState');
                 uploadSpy.mockResolvedValue(null);
+                const controllerImportSpy = vi.spyOn((app as any).controller, 'importState');
+                const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
 
                 // Act
                 await (app as any).importState();
 
                 // Assert
                 expect(uploadSpy).toHaveBeenCalled();
+                // A cancelled picker is silent: no import, no error message.
+                expect(controllerImportSpy).not.toHaveBeenCalled();
+                expect(alertSpy).not.toHaveBeenCalled();
+            });
+
+            it('should alert when the uploaded file is invalid', async () => {
+                // Arrange
+                const uploadSpy = vi.spyOn(StatePersistence, 'uploadState');
+                // Reject lazily: the rejection is created only when importState
+                // awaits it, so it is never observed unhandled.
+                uploadSpy.mockImplementation(() => {
+                    throw new Error('Invalid state string format');
+                });
+                const controllerImportSpy = vi.spyOn((app as any).controller, 'importState');
+                const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
+
+                // Act
+                await (app as any).importState();
+
+                // Assert
+                expect(controllerImportSpy).not.toHaveBeenCalled();
+                expect(alertSpy).toHaveBeenCalledWith(
+                    'Failed to import cube state. Please ensure the file is valid.'
+                );
             });
 
             it('should handle import error', async () => {
