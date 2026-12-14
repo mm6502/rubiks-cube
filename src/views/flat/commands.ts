@@ -1,7 +1,7 @@
-import { Application } from '@/application';
 import { createUndoRedoCommands } from '@/cube/commands/undo-redo';
 import { Face, StickerId } from '@/cube/types';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
+import { getEventBus } from '@/event-bus-accessor';
 import {
     inferKeyboardMove,
     isFaceSelectKey,
@@ -117,7 +117,7 @@ function handleKeyboardMove(ctx: FlatCommandContext, event: KeyboardEvent): void
         viewId: 'flat',
         tentative: false,
     };
-    Application.eventBus.emit(EventName.MOVE_REQUESTED, payload);
+    getEventBus().emit(EventName.MOVE_REQUESTED, payload);
 }
 
 export function handleKeyDown(ctx: FlatCommandContext, event: KeyboardEvent): boolean {

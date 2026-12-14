@@ -1,6 +1,6 @@
 // Initialization for Basic view — builds per-cubie cube DOM (no face divs)
-import { Application } from '@/application';
 import { ReadOnlyCubeModel, StickerId } from '@/cube/types';
+import { getEventBus } from '@/event-bus-accessor';
 import { EventName } from '@/types';
 import { getDefaultVectors } from '@/views/basic/navigation';
 import { registerViewContainer } from '@/views/shared/focus';
@@ -119,14 +119,14 @@ function buildCubeElement(
  */
 function handleStickerMouseOver(element: HTMLElement, viewType: string): void {
     const stickerId = element.getAttribute('data-sticker-id');
-    Application.eventBus.emit(EventName.HIGHLIGHT_CHANGED, { stickerId, viewId: viewType });
+    getEventBus().emit(EventName.HIGHLIGHT_CHANGED, { stickerId, viewId: viewType });
 }
 
 /**
  * Emits a HIGHLIGHT_CHANGED event to clear the highlight for the given view.
  */
 function handleStickerMouseOut(viewType: string): void {
-    Application.eventBus.emit(EventName.HIGHLIGHT_CHANGED, {
+    getEventBus().emit(EventName.HIGHLIGHT_CHANGED, {
         stickerId: undefined,
         viewId: viewType,
     });

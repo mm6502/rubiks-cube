@@ -1,6 +1,6 @@
-import { Application } from '@/application';
 import { Face, StickerId } from '@/cube/types';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
+import { getEventBus } from '@/event-bus-accessor';
 import {
     inferKeyboardMove,
     isFaceSelectKey,
@@ -89,5 +89,5 @@ function handleKeyboardMove(event: KeyboardEvent, state: CircularCubeViewInterna
         viewId: 'circular',
         tentative: false,
     };
-    Application.eventBus.emit(EventName.MOVE_REQUESTED, payload);
+    getEventBus().emit(EventName.MOVE_REQUESTED, payload);
 }

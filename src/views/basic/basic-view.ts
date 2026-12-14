@@ -1,6 +1,5 @@
 // fallow-ignore-file unused-type
 // Basic View — per-cubie 3D architecture with move animations
-import { Application } from '@/application';
 import {
     Axis,
     CubeView,
@@ -14,6 +13,7 @@ import {
 } from '@/cube/types';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
 import { centerFacePosition, facePositionTo3D } from '@/cube/utils/sticker-position';
+import { getEventBus } from '@/event-bus-accessor';
 import {
     inferKeyboardMove,
     isFaceSelectKey,
@@ -274,7 +274,7 @@ export class BasicView implements CubeView {
                 this.emitStateChanged();
                 if (isLinked(this.state.viewType)) {
                     for (let i = 0; i < steps; i++) {
-                        Application.eventBus.emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
+                        getEventBus().emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
                             rotation,
                             sourceViewType: this.state.viewType,
                         });
@@ -316,7 +316,7 @@ export class BasicView implements CubeView {
             }
             this.emitStateChanged();
         };
-        Application.eventBus.on(EventName.BASIC_VIEW_ROTATION_LINKED, this.linkedRotationListener);
+        getEventBus().on(EventName.BASIC_VIEW_ROTATION_LINKED, this.linkedRotationListener);
 
         // Subscribe to linked reset events from the peer view.
         this.linkedResetListener = (event: BasicViewResetLinkedEvent) => {
@@ -330,7 +330,7 @@ export class BasicView implements CubeView {
             this.resetView();
             this.emitStateChanged();
         };
-        Application.eventBus.on(EventName.BASIC_VIEW_RESET_LINKED, this.linkedResetListener);
+        getEventBus().on(EventName.BASIC_VIEW_RESET_LINKED, this.linkedResetListener);
 
         // Subscribe to ghost toggle events from the peer view.
         this.ghostToggledListener = (event: BasicViewGhostToggledEvent) => {
@@ -346,7 +346,7 @@ export class BasicView implements CubeView {
             );
             this.emitStateChanged();
         };
-        Application.eventBus.on(EventName.BASIC_VIEW_GHOST_TOGGLED, this.ghostToggledListener);
+        getEventBus().on(EventName.BASIC_VIEW_GHOST_TOGGLED, this.ghostToggledListener);
 
         // Create ghost stickers on the ghost-anchor wrapper (scoped root),
         // not the whole cube element — the shared GhostStickers module's
@@ -740,7 +740,7 @@ export class BasicView implements CubeView {
             this.applyRotation(this.shouldSkipRotationAnimation());
             /* c8 ignore if — guard when not linked */
             if (isLinked(this.state.viewType)) {
-                Application.eventBus.emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
+                getEventBus().emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
                     rotation: r,
                     sourceViewType: this.state.viewType,
                 });
@@ -887,7 +887,7 @@ export class BasicView implements CubeView {
             const notation = this.inferViewRelativeSlice(event, direction);
             /* c8 ignore if — only a cube too small to have a slice resolves to none */
             if (!notation) return;
-            Application.eventBus.emit(EventName.MOVE_REQUESTED, {
+            getEventBus().emit(EventName.MOVE_REQUESTED, {
                 moveNotation: notation,
                 viewId: this.state.viewType,
                 tentative: false,
@@ -911,7 +911,7 @@ export class BasicView implements CubeView {
             viewId: this.state.viewType,
             tentative: false,
         };
-        Application.eventBus.emit(EventName.MOVE_REQUESTED, payload);
+        getEventBus().emit(EventName.MOVE_REQUESTED, payload);
     }
 
     // -------------------------------------------------------------------------
@@ -926,7 +926,7 @@ export class BasicView implements CubeView {
         updateSelected(this.state, selectedSticker);
         // Announce the new selection: commands whose target depends on it (the
         // M/E/S slices above 3×3) derive it from the sticker, not from the cube.
-        Application.eventBus.emit(EventName.STICKER_SELECTED, {
+        getEventBus().emit(EventName.STICKER_SELECTED, {
             stickerId: selectedSticker,
             viewId: this.getViewType(),
         });
@@ -1308,18 +1308,15 @@ export class BasicView implements CubeView {
         this.finalizeAnimation();
 
         if (this.linkedRotationListener) {
-            Application.eventBus.off(
-                EventName.BASIC_VIEW_ROTATION_LINKED,
-                this.linkedRotationListener
-            );
+            getEventBus().off(EventName.BASIC_VIEW_ROTATION_LINKED, this.linkedRotationListener);
             this.linkedRotationListener = null;
         }
         if (this.linkedResetListener) {
-            Application.eventBus.off(EventName.BASIC_VIEW_RESET_LINKED, this.linkedResetListener);
+            getEventBus().off(EventName.BASIC_VIEW_RESET_LINKED, this.linkedResetListener);
             this.linkedResetListener = null;
         }
         if (this.ghostToggledListener) {
-            Application.eventBus.off(EventName.BASIC_VIEW_GHOST_TOGGLED, this.ghostToggledListener);
+            getEventBus().off(EventName.BASIC_VIEW_GHOST_TOGGLED, this.ghostToggledListener);
             this.ghostToggledListener = null;
         }
         this.touchHandler?.destroy();
@@ -1331,7 +1328,7 @@ export class BasicView implements CubeView {
     }
 
     private emitStateChanged(): void {
-        Application.eventBus.emit(EventName.VIEW_STATE_CHANGED, {
+        getEventBus().emit(EventName.VIEW_STATE_CHANGED, {
             viewType: this.getViewType(),
         });
     }
@@ -1344,7 +1341,7 @@ export class BasicView implements CubeView {
             this.state.isTilted,
             this.state.isPitched
         );
-        Application.eventBus.emit(EventName.BASIC_VIEW_GHOST_TOGGLED, {
+        getEventBus().emit(EventName.BASIC_VIEW_GHOST_TOGGLED, {
             sourceViewType: this.getViewType(),
             visible: isGhostVisible(),
             opacityIndex: getGhostOpacityIndex(),

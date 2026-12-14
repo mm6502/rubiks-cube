@@ -1,4 +1,3 @@
-import { Application } from '@/application';
 import {
     CubeSize,
     CubeView,
@@ -11,6 +10,7 @@ import {
 import { LayoutMode } from '@/cube/types/view';
 import { CubeStateUtils, createFlatView } from '@/cube/utils/state-conversion';
 import { centerFacePosition } from '@/cube/utils/sticker-position';
+import { getEventBus } from '@/event-bus-accessor';
 import { Command, EventName, MoveExecutedEvent } from '@/types';
 import { registerViewContainer, unregisterViewContainer } from '@/views/shared/focus';
 
@@ -102,7 +102,7 @@ export class FlatView implements CubeView {
             getViewType: () => this.getViewType(),
             canUndo: () => this.state.model?.getMoveHistory().canUndo() ?? false,
             canRedo: () => this.state.model?.getMoveHistory().canRedo() ?? false,
-            emitEvent: (name, payload) => Application.eventBus.emit(name, payload),
+            emitEvent: (name, payload) => getEventBus().emit(name, payload),
             updateSelected: id => this.updateSelected(id),
         };
     }
@@ -200,7 +200,7 @@ export class FlatView implements CubeView {
         this.handleResize();
 
         // Subscribe to move executed events for selective updates
-        Application.eventBus.on(EventName.MOVE_EXECUTED, this.handleMoveExecuted.bind(this));
+        getEventBus().on(EventName.MOVE_EXECUTED, this.handleMoveExecuted.bind(this));
 
         // Default selection: center sticker of the front face. The position comes
         // from the shared helper rather than a literal, which only existed at 3×3.
@@ -224,14 +224,14 @@ export class FlatView implements CubeView {
             sticker.addEventListener('mouseover', e => {
                 const target = e.currentTarget as HTMLElement;
                 const stickerId = target.getAttribute('data-sticker-id');
-                Application.eventBus.emit(EventName.HIGHLIGHT_CHANGED, {
+                getEventBus().emit(EventName.HIGHLIGHT_CHANGED, {
                     stickerId,
                     viewId: this.getViewType(),
                 });
             });
 
             sticker.addEventListener('mouseout', () => {
-                Application.eventBus.emit(EventName.HIGHLIGHT_CHANGED, {
+                getEventBus().emit(EventName.HIGHLIGHT_CHANGED, {
                     stickerId: undefined,
                     viewId: this.getViewType(),
                 });
@@ -278,7 +278,7 @@ export class FlatView implements CubeView {
         selection.updateSelected(this.state, selectedSticker);
         // Announce the new selection: commands whose target depends on it (the
         // M/E/S slices above 3×3) derive it from the sticker, not from the cube.
-        Application.eventBus.emit(EventName.STICKER_SELECTED, {
+        getEventBus().emit(EventName.STICKER_SELECTED, {
             stickerId: selectedSticker,
             viewId: this.getViewType(),
         });

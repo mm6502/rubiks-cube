@@ -4,7 +4,7 @@
  * Exports functions for gesture interpretation, move inference,
  * tap handling, and interaction context construction.
  */
-import { Application } from '@/application';
+import { getEventBus } from '@/event-bus-accessor';
 import { inferMoveFromDrag, inferMoveFromFaceRotation, toFar } from '@/interaction/move-inference';
 import { DragGesture, GestureIntent, HitKind, InteractionContext } from '@/interaction/types';
 import { EventName, MoveRequestedEvent } from '@/types';
@@ -230,5 +230,5 @@ export function finalizeGesture(
         viewId: 'flat',
         tentative: false,
     };
-    Application.eventBus.emit(EventName.MOVE_REQUESTED, payload);
+    getEventBus().emit(EventName.MOVE_REQUESTED, payload);
 }

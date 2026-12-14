@@ -1,4 +1,3 @@
-﻿import { Application } from '@/application';
 import {
     Axis,
     CubeSize,
@@ -10,6 +9,7 @@ import {
 } from '@/cube/types';
 import { getPositionKey } from '@/cube/utils';
 import { logger } from '@/diagnostics/logger';
+import { getEventBus } from '@/event-bus-accessor';
 import { EventName } from '@/types';
 
 import { assertLoadable } from './svg-loader';
@@ -364,7 +364,7 @@ export function attachStickerEventListeners(
         circle.addEventListener('mouseover', () => {
             const stickerId = state.svgIdToStickerId.get(svgId);
             if (stickerId) {
-                Application.eventBus.emit(EventName.HIGHLIGHT_CHANGED, {
+                getEventBus().emit(EventName.HIGHLIGHT_CHANGED, {
                     stickerId,
                     viewId,
                 });
@@ -373,7 +373,7 @@ export function attachStickerEventListeners(
 
         // Mouseout to clear highlight
         circle.addEventListener('mouseout', () => {
-            Application.eventBus.emit(EventName.HIGHLIGHT_CHANGED, {
+            getEventBus().emit(EventName.HIGHLIGHT_CHANGED, {
                 stickerId: undefined,
                 viewId,
             });
