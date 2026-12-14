@@ -1,5 +1,5 @@
 import { CubeSize } from '@/cube/types';
-import { ViewFactory } from '@/view-manager/view-registry';
+import { ViewFactory } from '@/view-manager/view-contracts';
 
 import { CircularCubeView } from './circular-view';
 import { loadedSizes } from './svg-loader';
