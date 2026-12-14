@@ -45,6 +45,7 @@
     },
     "devDependencies": {
         "@playwright/test": "^1.59.1",
+        "cls": "^0.1.5",
         "@resvg/resvg-js": "^2.6.2",
         "@trivago/prettier-plugin-sort-imports": "^6.0.2",
         "@types/node": "^25.6.0",
