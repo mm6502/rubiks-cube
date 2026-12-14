@@ -349,7 +349,7 @@ function getCubieAtPosition(
  *   size means two elements claimed the same cubie id, which a caller may treat as an
  *   inconsistent DOM rather than silently writing to one of them.
  */
-export function collectCubieElements(cubeElement: HTMLElement): {
+function collectCubieElements(cubeElement: HTMLElement): {
     byId: Map<string, HTMLElement>;
     count: number;
 } {

@@ -1,7 +1,7 @@
-import { Application } from '@/application';
 import { createUndoRedoCommands } from '@/cube/commands/undo-redo';
 import { MoveHistory } from '@/cube/core/move-history';
 import { CubeView, ReadOnlyCubeModel, Size2D, StickerId } from '@/cube/types';
+import { getEventBus } from '@/event-bus-accessor';
 import { MOVE_ICONS } from '@/icons';
 import buttonStyles from '@/styles/buttons.module.css';
 import { Command, CommandCategory, EventName, MoveExecutedEvent } from '@/types';
@@ -142,7 +142,7 @@ export class MovesView implements CubeView {
                         this.renderer.setShowAsIcons(this.showAsIcons);
                         this.renderer.render();
                     }
-                    Application.eventBus.emit(EventName.VIEW_STATE_CHANGED, {
+                    getEventBus().emit(EventName.VIEW_STATE_CHANGED, {
                         viewType: this.getViewType(),
                     });
                 },

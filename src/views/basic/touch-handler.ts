@@ -1,9 +1,9 @@
-import { Application } from '@/application';
 import { CubeSize, Face } from '@/cube/types';
 import type { CubeState, ReadOnlyCubeModel, StickerId } from '@/cube/types';
 import { LayoutMode } from '@/cube/types/view';
 import { normalize2 } from '@/cube/utils/math';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
+import { getEventBus } from '@/event-bus-accessor';
 import {
     DRAG_CROSS_ARM_LENGTH_FLOATING,
     DRAG_CROSS_ARM_LENGTH_TABBED,
@@ -624,7 +624,7 @@ export class BasicTouchHandler {
             viewId: this.viewId,
             tentative: false,
         };
-        Application.eventBus.emit(EventName.MOVE_REQUESTED, payload);
+        getEventBus().emit(EventName.MOVE_REQUESTED, payload);
 
         // Clear face selection after move is emitted
         this.selectFace(undefined);

@@ -1,4 +1,3 @@
-import { Application } from '@/application';
 import {
     CubeSize,
     CubeState,
@@ -12,6 +11,7 @@ import { FACE_BASIS } from '@/cube/utils/face-utils';
 import { dot3, negate3 } from '@/cube/utils/math';
 import { CubeStateUtils } from '@/cube/utils/state-conversion';
 import { LogLevel, logger } from '@/diagnostics/logger';
+import { getEventBus } from '@/event-bus-accessor';
 import { EventName, NavDirection, ViewRotation } from '@/types';
 
 import { BasicVariant } from './types';
@@ -440,7 +440,7 @@ export function resetView(state: BasicViewInternalData): void {
 export function alignCubeToView(state: BasicViewInternalData): void {
     const moves = movesForOrientation(state.viewForward, state.viewUp);
     for (const notation of moves) {
-        Application.eventBus.emit(EventName.MOVE_REQUESTED, {
+        getEventBus().emit(EventName.MOVE_REQUESTED, {
             moveNotation: notation,
             viewId: state.viewType,
             tentative: false,

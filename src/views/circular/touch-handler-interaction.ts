@@ -5,8 +5,8 @@
  * management, and tap handling — everything that decides *what* the user
  * intended and turns it into cube-move notations.
  */
-import { Application } from '@/application';
 import { Axis, CubeSize } from '@/cube/types';
+import { getEventBus } from '@/event-bus-accessor';
 import {
     axisLayerToNotation,
     inferMoveFromFaceRotation,
@@ -731,7 +731,7 @@ export function onDragEnd(state: TouchHandlerState, gesture: DragGesture): void 
             viewId: 'circular',
             tentative: false,
         };
-        Application.eventBus.emit(EventName.MOVE_REQUESTED, payload);
+        getEventBus().emit(EventName.MOVE_REQUESTED, payload);
     }
 
     // Clear face selection after move is emitted

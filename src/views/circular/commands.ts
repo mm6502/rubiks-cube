@@ -1,5 +1,5 @@
-import { Application } from '@/application';
 import { createUndoRedoCommands } from '@/cube/commands/undo-redo';
+import { getEventBus } from '@/event-bus-accessor';
 import { Command, CommandCategory, EventName } from '@/types';
 
 import * as rendering from './rendering';
@@ -24,7 +24,7 @@ export function getCommands(state: CircularCubeViewInternalData): Command[] {
             action: () => {
                 state.panMode = !state.panMode;
                 state.zoomPan?.setGestureMode(state.panMode ? 'legacy' : 'delegated-left-drag');
-                Application.eventBus.emit(EventName.VIEW_STATE_CHANGED, {
+                getEventBus().emit(EventName.VIEW_STATE_CHANGED, {
                     viewType: VIEW_TYPE,
                 });
             },
@@ -57,7 +57,7 @@ export function getCommands(state: CircularCubeViewInternalData): Command[] {
                     (state.ghostOpacityIndex + 1) % GHOST_OPACITY_LEVELS.length;
                 state.showGhosts = state.ghostOpacityIndex > 0;
                 void rendering.animateGhostToggle(state);
-                Application.eventBus.emit(EventName.VIEW_STATE_CHANGED, {
+                getEventBus().emit(EventName.VIEW_STATE_CHANGED, {
                     viewType: VIEW_TYPE,
                 });
             },
@@ -75,7 +75,7 @@ export function getCommands(state: CircularCubeViewInternalData): Command[] {
             isActive: () => state.cubeWalk,
             action: () => {
                 state.cubeWalk = !state.cubeWalk;
-                Application.eventBus.emit(EventName.VIEW_STATE_CHANGED, {
+                getEventBus().emit(EventName.VIEW_STATE_CHANGED, {
                     viewType: VIEW_TYPE,
                 });
             },
@@ -93,7 +93,7 @@ export function getCommands(state: CircularCubeViewInternalData): Command[] {
                 const handler = state.touchHandler;
                 if (handler) {
                     handler.setFaceDirectMode(!handler.getFaceDirectMode());
-                    Application.eventBus.emit(EventName.VIEW_STATE_CHANGED, {
+                    getEventBus().emit(EventName.VIEW_STATE_CHANGED, {
                         viewType: VIEW_TYPE,
                     });
                 }

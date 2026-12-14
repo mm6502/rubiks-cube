@@ -151,14 +151,16 @@ files. An export consumed through a chain of barrel files is NOT falsely
 flagged.
 
 ```typescript
+// src/app.ts
+import { helper } from './index';
+
 // src/utils.ts
-export const helper = () => {};  // NOT flagged, used via barrel chain
+export const helper = () => {}; // NOT flagged, used via barrel chain
 
 // src/index.ts (barrel)
 export * from './utils';
 
-// src/app.ts
-import { helper } from './index';  // Resolves through the chain
+// Resolves through the chain
 ```
 
 If an export IS flagged as unused despite being in a barrel file, it means no

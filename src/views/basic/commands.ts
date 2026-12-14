@@ -1,5 +1,5 @@
-import { Application } from '@/application';
 import { createUndoRedoCommands } from '@/cube/commands/undo-redo';
+import { getEventBus } from '@/event-bus-accessor';
 import { Command, CommandCategory, EventName, ViewRotation } from '@/types';
 
 import { isGhostVisible } from './ghost-stickers';
@@ -45,7 +45,7 @@ export function getBasicViewCommands(ctx: BasicViewCommandContext): Command[] {
                 ctx.resetView();
                 ctx.emitStateChanged();
                 if (isLinked(ctx.state.viewType)) {
-                    Application.eventBus.emit(EventName.BASIC_VIEW_RESET_LINKED, {
+                    getEventBus().emit(EventName.BASIC_VIEW_RESET_LINKED, {
                         sourceViewType: ctx.state.viewType,
                     });
                 }
@@ -102,7 +102,7 @@ export function getBasicViewCommands(ctx: BasicViewCommandContext): Command[] {
                 // emit for both so peer views refresh.
                 const familyViewTypes = ['basic-front', 'basic-back'];
                 familyViewTypes.forEach(viewType => {
-                    Application.eventBus.emit(EventName.VIEW_STATE_CHANGED, {
+                    getEventBus().emit(EventName.VIEW_STATE_CHANGED, {
                         viewType,
                     });
                 });
@@ -169,7 +169,7 @@ export function getBasicViewCommands(ctx: BasicViewCommandContext): Command[] {
                 ctx.rotateViewLeft();
                 ctx.emitStateChanged();
                 if (isLinked(ctx.state.viewType)) {
-                    Application.eventBus.emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
+                    getEventBus().emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
                         rotation: ViewRotation.Left,
                         sourceViewType: ctx.state.viewType,
                     });
@@ -188,7 +188,7 @@ export function getBasicViewCommands(ctx: BasicViewCommandContext): Command[] {
                 ctx.rotateViewRight();
                 ctx.emitStateChanged();
                 if (isLinked(ctx.state.viewType)) {
-                    Application.eventBus.emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
+                    getEventBus().emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
                         rotation: ViewRotation.Right,
                         sourceViewType: ctx.state.viewType,
                     });
@@ -207,7 +207,7 @@ export function getBasicViewCommands(ctx: BasicViewCommandContext): Command[] {
                 ctx.rotateViewUp();
                 ctx.emitStateChanged();
                 if (isLinked(ctx.state.viewType)) {
-                    Application.eventBus.emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
+                    getEventBus().emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
                         rotation: ViewRotation.Up,
                         sourceViewType: ctx.state.viewType,
                     });
@@ -226,7 +226,7 @@ export function getBasicViewCommands(ctx: BasicViewCommandContext): Command[] {
                 ctx.rotateViewDown();
                 ctx.emitStateChanged();
                 if (isLinked(ctx.state.viewType)) {
-                    Application.eventBus.emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
+                    getEventBus().emit(EventName.BASIC_VIEW_ROTATION_LINKED, {
                         rotation: ViewRotation.Down,
                         sourceViewType: ctx.state.viewType,
                     });

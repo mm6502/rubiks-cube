@@ -1,5 +1,5 @@
 import { CubeSize, SUPPORTED_SIZES } from '@/cube/types';
-import { ViewFactory, ViewVariant } from '@/view-manager/view-registry';
+import { ViewFactory, ViewVariant } from '@/view-manager/view-contracts';
 
 import { BasicView } from './basic-view';
 
