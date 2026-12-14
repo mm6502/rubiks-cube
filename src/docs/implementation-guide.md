@@ -51,6 +51,7 @@ src/
 │   └── logger.ts                 # Structured logger (LogLevel 0–5, colorized)
 ├── view-manager/
 │   ├── view-manager.ts           # Multi-view coordination
+│   ├── view-contracts.ts         # ViewFactory/ViewVariant shared type contracts
 │   ├── view-registry.ts          # View type registration
 │   └── panel-*.ts                # Panel interaction handlers
 ├── views/
