@@ -48,7 +48,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
  * real face never is) the corresponding input direction is used, so the caller
  * always gets a drawable arm rather than a NaN.
  */
-export function computeCrossArms(basis: FaceScreenBasis): { arm1: Point2D; arm2: Point2D } {
+function computeCrossArms(basis: FaceScreenBasis): { arm1: Point2D; arm2: Point2D } {
     const arm1 =
         normalize2({
             x: basis.upDir.x + basis.rightDir.x,

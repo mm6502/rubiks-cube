@@ -17,6 +17,10 @@
         {
             "file": "**/*.css",
             "exports": ["*"]
+        },
+        {
+            "file": "src/views/*/index.ts",
+            "exports": ["*"]
         }
     ]
 }

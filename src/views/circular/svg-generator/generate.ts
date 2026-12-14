@@ -20,6 +20,10 @@ import { ValidationIssue, formatIssues, validate } from './validate';
  * failure cases testable without touching the working tree.
  */
 
+// Consumed by `scripts/circular-layout/*` (analyse-ghost-enclosure,
+// analyse-labels, render-previews). `.fallowrc.json` ignores `scripts/**`, so
+// static analysis cannot see that consumer and reports this type as unused.
+// fallow-ignore-next-line unused-type
 export interface ParametersFile {
     /** Shared values applied to any size that does not override them. */
     defaults: Record<string, number>;

@@ -465,23 +465,6 @@ export class FlatTouchHandler {
         showDragLabel(this.s, label, clientX, clientY);
     }
 
-    /**
-     * Shows the axis-aligned decision cross for a whole-cube legend drag.
-     *
-     * Axis-aligned rather than face-derived, because the legend gesture is read
-     * from the drag's screen direction alone — there is no face under it to give
-     * a basis. This matches the Basic view's background drag, which shows the
-     * same axis-aligned cross for the same reason.
-     */
-    showWholeCubeDragCross(clientX: number, clientY: number): void {
-        showWholeCubeDragCross(this.s, clientX, clientY);
-    }
-
-    /** Hides the drag-decision indicator (cross or line). */
-    hideDragDecision(): void {
-        hideDragDecision(this.s);
-    }
-
     /** Hides the drag-direction label overlay. */
     hideDragLabel(): void {
         hideDragLabel(this.s);

@@ -4,9 +4,6 @@ import { logger } from '@/diagnostics/logger';
 
 import { ViewFactory } from './view-contracts';
 
-// Re-export the contract types to preserve the registry's public type surface
-export type { ViewFactory, ViewVariant } from './view-contracts';
-
 /**
  * Sizes every view supports by default unless a factory declares otherwise.
  */
